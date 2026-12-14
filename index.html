@@ -615,7 +615,7 @@ const VENUE_QUERY = "Egbeda, Lagos";
 
 // Piano plays above "A few moments along the way"; the second song plays from
 // there down. Scrolling back up fades back to the piano.
-const TRACKS = { intro: "music/love-divine.mp3", first: "music/be-thou-my-vision.mp3", second: "music/for-you.mp3" };
+const TRACKS = { intro: "music/love-divine.m4a", first: "music/be-thou-my-vision.m4a", second: "music/for-you.m4a" };
 const FADE_SECONDS = 4;
 
 const PROGRAMME = [
@@ -717,7 +717,14 @@ const WEDDING = new Date("2027-02-25T08:00:00+01:00");
 /* ---------- cover + music ---------- */
 const musicBtn = $("music");
 const intro = new Audio(TRACKS.intro), first = new Audio(TRACKS.first), second = new Audio(TRACKS.second);
-intro.loop = true; first.loop = true; second.loop = true; intro.preload = "auto"; first.preload = "auto"; second.preload = "auto";
+intro.loop = true; first.loop = true; second.loop = true;
+// Only the cover song downloads at first, so it isn't fighting the others for
+// the guest's connection. The next song follows once the cover song is ready.
+intro.preload = "auto"; first.preload = "none"; second.preload = "none";
+let firstQueued = false;
+function queueFirst() { if (firstQueued || started) return; firstQueued = true; first.preload = "auto"; first.load(); }
+intro.addEventListener("canplaythrough", queueFirst, { once: true });
+setTimeout(queueFirst, 8000);
 let ctx = null, g0 = null, g1 = null, g2 = null, started = false, paused = false, introOn = false;
 let target = "first";   // which song the guest should hear right now
 let fadeGen = 0;
@@ -808,20 +815,27 @@ first.addEventListener("error", () => { if (!started) musicBtn.hidden = true; })
 
 // Cover song: plays as soon as the cover has loaded. Where the browser blocks
 // sound until the guest interacts (most phones), it starts on their first touch,
-// click, key or scroll-wheel on the cover.
+// click, key or scroll-wheel. The fade graph is set up before the song starts,
+// so nothing is re-routed mid-song (that caused a small hiccup).
 function startIntro() {
-  if (introOn || started) return;
-  introOn = true;
+  if (started) return;
   setupGraph();
-  if (ctx) ctx.resume();
+  if (ctx && ctx.state !== "running") ctx.resume();
+  if (introOn) return;
+  introOn = true;
   intro.play().catch(() => { introOn = false; });
 }
-function tryAutoplay() {
+async function tryAutoplay() {
   if (introOn || started) return;
+  setupGraph();
+  if (ctx) {
+    try { await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 300))]); } catch {}
+    if (ctx.state !== "running") return;   // blocked: wait for the first touch
+  }
   intro.play().then(() => { introOn = true; }).catch(() => {});
 }
-if (document.readyState === "complete") tryAutoplay(); else addEventListener("load", tryAutoplay);
-intro.addEventListener("canplaythrough", tryAutoplay, { once: true });
+tryAutoplay();
+intro.addEventListener("canplay", tryAutoplay, { once: true });
 ["pointerdown", "touchend", "click", "keydown", "wheel"].forEach((ev) =>
   document.addEventListener(ev, (e) => {
     if (started || (e.target.closest && e.target.closest("#open-invite"))) return;
