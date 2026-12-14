@@ -721,6 +721,12 @@ intro.loop = true; first.loop = true; second.loop = true;
 // Only the cover song downloads at first, so it isn't fighting the others for
 // the guest's connection. The next song follows once the cover song is ready.
 intro.preload = "auto"; first.preload = "none"; second.preload = "none";
+// iPhone: play through the silent switch like a music app would.
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
+// If a browser can't play the smaller .m4a files, fall back to the .mp3 copies.
+[intro, first, second].forEach((a) => a.addEventListener("error", () => {
+  if (a.src.endsWith(".m4a")) { const t = a.currentTime; a.src = a.src.replace(/\.m4a$/, ".mp3"); a.load(); try { a.currentTime = t; } catch {} }
+}));
 let firstQueued = false;
 function queueFirst() { if (firstQueued || started) return; firstQueued = true; first.preload = "auto"; first.load(); }
 intro.addEventListener("canplaythrough", queueFirst, { once: true });
@@ -815,23 +821,20 @@ first.addEventListener("error", () => { if (!started) musicBtn.hidden = true; })
 
 // Cover song: plays as soon as the cover has loaded. Where the browser blocks
 // sound until the guest interacts (most phones), it starts on their first touch,
-// click, key or scroll-wheel. The fade graph is set up before the song starts,
-// so nothing is re-routed mid-song (that caused a small hiccup).
+// click, key or scroll-wheel.
 function startIntro() {
   if (started) return;
+  // The audio engine is only created inside a tap: iPhones stay silent otherwise.
   setupGraph();
-  if (ctx && ctx.state !== "running") ctx.resume();
+  if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
   if (introOn) return;
   introOn = true;
   intro.play().catch(() => { introOn = false; });
 }
-async function tryAutoplay() {
+function tryAutoplay() {
   if (introOn || started) return;
-  setupGraph();
-  if (ctx) {
-    try { await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 300))]); } catch {}
-    if (ctx.state !== "running") return;   // blocked: wait for the first touch
-  }
+  // Plain playback first, no audio engine: where the browser allows sound
+  // without a tap (mostly computers), the song starts by itself.
   intro.play().then(() => { introOn = true; }).catch(() => {});
 }
 tryAutoplay();
