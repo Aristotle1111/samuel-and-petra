@@ -846,6 +846,26 @@ intro.addEventListener("canplay", tryAutoplay, { once: true });
   }, { passive: true })
 );
 
+// Music plays only while the invitation is on screen. Leaving the browser,
+// switching apps or locking the phone pauses it; coming back picks it up again.
+let pausedByLeaving = false;
+function leave() {
+  if ([intro, first, second].some((a) => !a.paused)) {
+    pausedByLeaving = true;
+    intro.pause(); first.pause(); second.pause();
+  }
+}
+function comeBack() {
+  if (!pausedByLeaving) return;
+  pausedByLeaving = false;
+  if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
+  if (!started) { if (introOn) intro.play().catch(() => {}); }
+  else if (!paused) active().play().catch(() => {});
+}
+document.addEventListener("visibilitychange", () => (document.hidden ? leave() : comeBack()));
+addEventListener("pagehide", leave);
+addEventListener("pageshow", (e) => { if (e.persisted) comeBack(); });
+
 function openInvite() {
   $("cover").classList.add("gone");
   document.body.classList.remove("locked");
