@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samuel & Petra</title>
+<meta name="claude:search" content="A wedding invitation website. Guests open the invitation, read the couple's story, see the order of the day, venues and dress code colours, then reply with their name and phone to get a reserved seat number and gift details. Deep emerald, gold and white, with photographs and polaroid-style Q&A cards.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The wedding of Samuel Oluwafemi Afariogun and Petra Osaro Ehize. Thursday 25 February 2027, Egbeda, Lagos.">
+<meta property="og:title" content="Samuel & Petra · 25.02.2027">
+<meta property="og:description" content="You are invited. Open your invitation and reserve your seat.">
+<meta property="og:image" content="https://aristotle1111.github.io/samuel-and-petra/img/5887.jpg">
+<meta property="og:url" content="https://aristotle1111.github.io/samuel-and-petra/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap">
+<style>
+/* Layout: a long single scroll, like turning the pages of a Regency keepsake —
+   white paper sections alternate with deep emerald "velvet" bands, gold leaf rules between. */
+:root {
+  --emerald: #143d2c;       /* velvet bands, primary ink */
+  --emerald-2: #1d5440;     /* hover / raised green */
+  --paper: #fbf9f3;         /* white paper, faintly warm */
+  --paper-2: #f2eee2;       /* card shade */
+  --ink: #1c2a22;           /* body text */
+  --ink-soft: #5b6a5f;      /* secondary text */
+  --gold: #b99545;          /* gold leaf */
+  --gold-hi: #dcc07e;       /* gold on green */
+  --line: rgba(185,149,69,.45);
+  --f-script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+  --f-caps: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+  --f-body: "Cormorant Garamond", "Garamond", "Georgia", serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--paper); }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: 20px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body.locked { overflow: hidden; }
+img { max-width: 100%; display: block; }
+.band { padding-block: 88px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 620px; margin: 0 auto; }
+.center { text-align: center; }
+.eyebrow { font-family: var(--f-caps); font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+h2 { font-family: var(--f-body); font-weight: 400; font-size: clamp(34px, 8vw, 46px); line-height: 1.12; margin: 0 0 14px; color: var(--emerald); text-wrap: balance; }
+h2 em { font-style: italic; }
+.lede { font-style: italic; color: var(--ink-soft); margin: 0 auto 34px; max-width: 34ch; }
+.fleuron { display: flex; align-items: center; gap: 14px; color: var(--gold); margin: 0 auto 26px; max-width: 280px; }
+.fleuron::before, .fleuron::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .6; }
+.green { background: var(--emerald); color: var(--paper); }
+.green h2 { color: var(--paper); }
+.green .lede { color: rgba(251,249,243,.78); }
+.green .eyebrow { color: var(--gold-hi); }
+
+/* ---------- cover ---------- */
+.cover {
+  position: fixed; inset: 0; z-index: 50; background: var(--emerald);
+  display: grid; place-items: center;
+  padding: max(18px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+  transition: opacity .9s ease, visibility .9s;
+}
+.cover.gone { opacity: 0; visibility: hidden; }
+.cover-card {
+  position: relative; width: min(440px, 100%); height: min(780px, 100%);
+  border: 1px solid var(--gold-hi); outline: 1px solid rgba(220,192,126,.4); outline-offset: -7px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.cover-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.cover-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,30,21,.45) 0%, rgba(10,30,21,0) 22%, rgba(10,30,21,0) 50%, rgba(10,30,21,.92) 82%); }
+.cover-top, .cover-bottom { position: relative; z-index: 1; color: var(--paper); }
+.cover-top { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22px 20px; }
+.cv-label { font-family: var(--f-caps); font-size: 11px; letter-spacing: .3em; margin-bottom: 8px; }
+.hashtag { font-family: var(--f-script); font-size: clamp(32px, 9vw, 42px); line-height: 1.1; color: var(--gold-hi); margin: 0; letter-spacing: 0; animation: tagglow 2.6s ease-in-out infinite alternate; }
+.hashtag-gloss { font-family: var(--f-body); font-style: italic; font-size: 16px; letter-spacing: .02em; margin: 2px 0 0; opacity: .92; }
+@keyframes tagglow { from { text-shadow: 0 0 6px rgba(255,190,90,.25); } to { text-shadow: 0 0 16px rgba(255,190,90,.6); } }
+.cover-bottom { margin-top: auto; padding: 0 24px 26px; text-align: center; }
+.cover-bottom p { margin: 0 0 16px; font-size: 19px; font-style: italic; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  font-family: var(--f-caps); font-weight: 600; font-size: 13px; letter-spacing: .26em; text-transform: uppercase;
+  border: 0; cursor: pointer; text-decoration: none; padding: 17px 24px;
+  background: var(--paper); color: var(--emerald); transition: background .2s, color .2s;
+}
+.btn:hover { background: var(--gold-hi); }
+.btn:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.btn.solid { background: var(--emerald); color: var(--paper); box-shadow: inset 0 0 0 1px var(--gold-hi), inset 0 0 0 4px var(--emerald), inset 0 0 0 5px rgba(220,192,126,.55); }
+.btn.solid:hover { background: var(--emerald-2); }
+.btn.ghost { background: transparent; color: var(--emerald); box-shadow: inset 0 0 0 1px var(--gold); }
+.btn.ghost:hover { background: rgba(185,149,69,.12); }
+.btn[disabled] { opacity: .6; cursor: wait; }
+.cover .btn { width: 100%; }
+.textlink { background: none; border: 0; color: inherit; font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; margin-top: 14px; opacity: .9; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 92svh; display: flex; align-items: flex-end; color: var(--paper); overflow: hidden; background: var(--emerald); }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,30,21,0) 28%, rgba(10,30,21,.55) 50%, rgba(10,30,21,.92) 82%); }
+.hero-text { position: relative; z-index: 1; width: 100%; text-align: center; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 40px max(20px, env(safe-area-inset-left, 0px)); }
+.hero .eyebrow { color: var(--gold-hi); }
+.names { font-family: var(--f-body); font-weight: 400; font-size: clamp(46px, 12vw, 76px); line-height: 1; margin: 0 0 14px; }
+.names .amp { font-family: var(--f-script); color: var(--gold-hi); font-size: .9em; padding: 0 .08em; }
+.hero .date { font-family: var(--f-caps); letter-spacing: .2em; font-size: clamp(16px, 4.6vw, 20px); margin: 0; font-variant-numeric: tabular-nums; }
+.hero .place { font-family: var(--f-caps); font-size: 12px; letter-spacing: .28em; margin: 8px 0 26px; opacity: .9; }
+.enter { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; color: var(--paper); text-decoration: none; font-family: var(--f-caps); font-size: 13px; letter-spacing: .3em; }
+.enter svg { animation: nudge 2s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(5px); } }
+.countdown { font-family: var(--f-caps); font-size: 11px; letter-spacing: .3em; color: var(--gold-hi); margin: 0 0 6px; }
+
+.cover-sound { margin: 14px 0 0; font-style: italic; font-size: 15px; letter-spacing: .03em; color: rgba(255,255,255,.8); animation: soundhint 2.4s ease-in-out infinite; }
+@keyframes soundhint { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* ---------- torch ---------- */
+.torchlight { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle at calc(100% - 42px) 44px, rgba(255,175,80,.32), rgba(255,145,45,.1) 70px, transparent 150px);
+  animation: spill 2.8s ease-in-out infinite; }
+.torch { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 16px); right: max(18px, calc(env(safe-area-inset-right, 0px) + 14px)); width: 48px; pointer-events: none; opacity: .82;
+  filter: drop-shadow(0 0 10px rgba(255,170,60,.5)); }
+.torch svg { width: 100%; height: auto; display: block; overflow: visible; }
+.t-halo { transform-box: view-box; transform-origin: 60px 78px; animation: halo 2.4s ease-in-out infinite alternate; }
+.t-core { animation: core 1.3s ease-in-out infinite alternate; }
+.t-flames path { transform-box: view-box; transform-origin: 60px 106px; }
+.t-flames .f1 { animation: flick1 1.1s ease-in-out infinite alternate; }
+.t-flames .f2 { animation: flick2 .8s ease-in-out infinite alternate; }
+.t-flames .f3 { animation: flick3 .95s ease-in-out infinite alternate; }
+.t-flames .f4 { animation: flick2 .7s ease-in-out infinite alternate-reverse; }
+.ember { position: absolute; left: calc(50% + var(--x) * .5); top: 4px; width: 3px; height: 3px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 6px 2px rgba(255,170,60,.8); opacity: 0;
+  animation: ember var(--d) ease-out var(--delay) infinite; }
+@keyframes halo { from { opacity: .75; transform: scale(.94); } to { opacity: 1; transform: scale(1.1); } }
+@keyframes core { from { opacity: .85; } to { opacity: 1; } }
+@keyframes flick1 { 0% { transform: scale(1, 1) skewX(0); } 40% { transform: scale(.97, 1.07) skewX(-3deg); } 100% { transform: scale(1.03, .95) skewX(2deg); } }
+@keyframes flick2 { 0% { transform: scale(1, 1) skewX(2deg); } 100% { transform: scale(.94, 1.12) skewX(-4deg); } }
+@keyframes flick3 { 0% { transform: scale(1, .96) skewX(-2deg); } 100% { transform: scale(1.05, 1.1) skewX(4deg); } }
+@keyframes ember { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) * .4), -36px) scale(.4); } }
+@keyframes spill { 0% { opacity: .78; } 30% { opacity: 1; } 55% { opacity: .86; } 75% { opacity: .97; } 100% { opacity: .8; } }
+@media (min-width: 760px) { .torch { width: 60px; right: 34px; top: 22px; } .torchlight { background: radial-gradient(circle at calc(100% - 64px) 54px, rgba(255,175,80,.3), rgba(255,145,45,.09) 90px, transparent 190px); } }
+
+/* ---------- itanna ---------- */
+.word { font-family: var(--f-caps); font-weight: 500; color: var(--emerald); font-size: clamp(30px, 9.5vw, 58px); letter-spacing: .06em; line-height: 1.05; margin: 0 0 8px; word-break: break-word; }
+.word-gloss { font-style: italic; color: var(--gold); margin: 0 0 26px; font-size: 18px; }
+.word-body { max-width: 31ch; margin: 0 auto 44px; color: var(--ink-soft); font-size: 21px; }
+.polaroid { background: #fff; padding: 12px 12px 46px; box-shadow: 0 14px 30px rgba(20,40,30,.18); position: relative; width: min(360px, 88%); margin: 0 auto; }
+.polaroid img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.polaroid .cap { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-family: var(--f-script); font-size: 24px; color: var(--emerald); }
+.tape { position: absolute; top: -12px; left: 50%; width: 90px; height: 24px; transform: translateX(-50%) rotate(-2deg); background: rgba(220,192,126,.55); }
+.bw img { filter: grayscale(1) contrast(1.05); }
+.tilt-l { transform: rotate(-2deg); }
+.tilt-r { transform: rotate(1.6deg); }
+
+/* ---------- held ---------- */
+.held { position: relative; min-height: 88svh; display: flex; align-items: flex-end; color: var(--paper); overflow: hidden; background: var(--emerald); }
+.held img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.held::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,30,21,.1) 30%, rgba(10,30,21,.9) 88%); }
+.held-text { position: relative; z-index: 1; width: 100%; text-align: center; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 52px max(20px, env(safe-area-inset-left, 0px)); }
+.held-text .small { font-style: italic; font-size: 20px; margin: 0; color: var(--gold-hi); }
+.held-text .big { font-family: var(--f-script); font-size: clamp(48px, 13vw, 72px); line-height: 1.05; margin: 4px 0 12px; }
+.held-text .thanks { font-family: var(--f-caps); font-size: 11.5px; letter-spacing: .26em; margin: 0; }
+
+/* ---------- venues ---------- */
+.rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 11% 18px; margin: 0 calc(-1 * max(20px, env(safe-area-inset-left, 0px))); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rail::-webkit-scrollbar { display: none; }
+.rail .venue { flex: 0 0 78%; scroll-snap-align: center; min-width: 0; }
+.venue { border: 1px solid var(--line); background: #fff; padding: 30px 22px 28px; display: grid; gap: 4px; text-align: center; position: relative; box-shadow: 0 10px 24px rgba(20,40,30,.08); }
+.venue::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(185,149,69,.3); pointer-events: none; }
+.venue .num { font-family: var(--f-caps); font-size: 13px; color: var(--gold); letter-spacing: .2em; }
+.rail-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 4px 0 26px; }
+.rail-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold); background: #fff; color: var(--emerald); font-size: 24px; line-height: 1; cursor: pointer; }
+.dots { display: flex; gap: 8px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .3s, transform .3s; }
+.dots i.on { background: var(--gold); transform: scale(1.3); }
+.place-card { border-top: 1px solid var(--line); padding-top: 22px; display: grid; justify-items: center; gap: 4px; }
+.place-card .when { font-family: var(--f-caps); font-size: 12px; letter-spacing: .26em; color: var(--gold); }
+.place-card .addr { font-size: 26px; color: var(--emerald); margin: 0 0 10px; }
+.venue .when { font-family: var(--f-caps); font-size: 12px; letter-spacing: .26em; color: var(--gold); }
+.venue h3 { font-weight: 500; font-size: 28px; margin: 2px 0; color: var(--emerald); }
+.venue .where { font-style: italic; color: var(--ink-soft); margin: 0 0 14px; }
+.venue .btn { justify-self: center; padding: 13px 18px; font-size: 11.5px; }
+
+/* ---------- timeline ---------- */
+.timeline { list-style: none; padding: 0 0 0 26px; margin: 0; border-left: 1px solid var(--line); display: grid; gap: 34px; }
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -32px; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1px solid var(--gold); box-shadow: 0 0 0 3px var(--paper); }
+.timeline .meta { font-family: var(--f-caps); font-size: 12px; letter-spacing: .2em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.timeline h3 { font-weight: 400; font-size: 30px; margin: 2px 0 2px; color: var(--emerald); line-height: 1.15; }
+.timeline p { margin: 0; font-style: italic; color: var(--ink-soft); font-size: 18px; }
+details.drawer { margin-top: 30px; border: 1px solid var(--line); background: #fff; }
+details.drawer summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+details.drawer summary::-webkit-details-marker { display: none; }
+details.drawer summary .t { font-family: var(--f-caps); font-size: 12.5px; letter-spacing: .24em; color: var(--emerald); }
+details.drawer summary .s { display: block; font-family: var(--f-body); letter-spacing: 0; font-style: italic; font-size: 16px; color: var(--ink-soft); text-transform: none; margin-top: 2px; }
+details.drawer summary svg { transition: transform .25s; flex: none; color: var(--gold); }
+details.drawer[open] summary svg { transform: rotate(180deg); }
+.drawer-body { padding: 0 20px 22px; }
+.order-block { margin-top: 18px; }
+.order-block h4 { font-family: var(--f-caps); font-weight: 600; font-size: 13px; letter-spacing: .2em; color: var(--gold); margin: 0 0 8px; display: flex; justify-content: space-between; gap: 10px; }
+.order-block ol { margin: 0; padding-left: 1.4em; color: var(--ink); }
+.order-block li { padding: 3px 0; }
+.order-block li::marker { font-family: var(--f-caps); font-size: .7em; color: var(--gold); }
+.tbc { font-style: italic; font-size: 15px; color: var(--ink-soft); margin: 16px 0 0; }
+.cal { display: flex; align-items: center; gap: 16px; margin-top: 14px; border: 1px solid var(--line); background: #fff; padding: 14px 18px; text-decoration: none; color: inherit; }
+.cal .day { border: 1px solid var(--gold); text-align: center; padding: 4px 10px; font-family: var(--f-caps); line-height: 1.1; }
+.cal .day small { display: block; font-size: 10px; letter-spacing: .2em; color: var(--gold); }
+.cal .day b { font-weight: 500; font-size: 22px; color: var(--emerald); }
+.cal .t { font-family: var(--f-caps); font-size: 12.5px; letter-spacing: .24em; color: var(--emerald); }
+.cal .s { display: block; font-family: var(--f-body); font-style: italic; letter-spacing: 0; font-size: 16px; color: var(--ink-soft); }
+.cal-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.cal-links a { font-size: 16px; color: var(--emerald); }
+
+/* ---------- good to know ---------- */
+.know { background: #fff; border: 1px solid var(--line); padding: 34px 26px; text-align: center; }
+.know h2 { font-size: 36px; }
+.know .rule { height: 1px; background: var(--line); margin: 6px auto 22px; width: 70%; }
+.know p { margin: 0 0 12px; }
+.know .more { text-align: left; display: grid; gap: 14px; margin-top: 18px; }
+.know .more div { border-top: 1px solid var(--line); padding-top: 12px; }
+.know .more b { font-family: var(--f-caps); font-weight: 600; font-size: 12px; letter-spacing: .2em; color: var(--gold); display: block; }
+
+/* ---------- dress code ---------- */
+.fabric { width: min(320px, 80%); aspect-ratio: 3/4; margin: 0 auto 28px; position: relative; border-radius: 160px 160px 6px 6px; overflow: hidden; box-shadow: 0 16px 36px rgba(20,40,30,.22), inset 0 0 0 1px rgba(185,149,69,.4); transition: background-color .5s ease; }
+.fabric::before { content: ""; position: absolute; inset: 0; background:
+  repeating-linear-gradient(100deg, rgba(255,255,255,.0) 0 18px, rgba(255,255,255,.14) 26px, rgba(0,0,0,.0) 34px, rgba(0,0,0,.12) 46px, rgba(255,255,255,0) 58px),
+  linear-gradient(160deg, rgba(255,255,255,.28), rgba(0,0,0,.18)); }
+.fabric::after { content: ""; position: absolute; inset: 14px; border-radius: 146px 146px 2px 2px; border: 1px solid rgba(255,255,255,.35); }
+.swatches { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; }
+.swatch { background: none; border: 0; cursor: pointer; display: grid; justify-items: center; gap: 8px; font: inherit; font-size: 15px; color: var(--ink-soft); padding: 0; }
+.swatch span { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); outline: 1px solid transparent; outline-offset: 4px; transition: outline-color .2s; }
+.swatch[aria-pressed=true] span { outline-color: var(--gold); }
+.swatch[aria-pressed=true] { color: var(--emerald); }
+.wear { margin: 20px auto 0; max-width: 34ch; font-style: italic; color: var(--ink-soft); min-height: 3.2em; }
+
+/* ---------- moments ---------- */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tile { position: relative; margin: 0; overflow: hidden; background: var(--paper-2); }
+.tile img { width: 100%; height: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform .6s ease; }
+.tile:hover img { transform: scale(1.03); }
+.tile figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 10px; font-style: italic; color: #fff; font-size: 17px; background: linear-gradient(transparent, rgba(10,30,21,.75)); }
+.tile.wide { grid-column: span 2; }
+.tile.wide img { aspect-ratio: 16/10; }
+.reveal-tile { display: grid; place-items: center; text-align: center; padding: 18px; border: 1px solid var(--line); background: #fff; cursor: pointer; font: inherit; color: var(--ink); min-height: 100%; }
+.reveal-tile .q { font-size: 20px; line-height: 1.3; }
+.reveal-tile .hint { font-family: var(--f-caps); font-size: 10.5px; letter-spacing: .24em; color: var(--gold); margin-top: 10px; display: block; }
+.reveal-tile .a { font-style: italic; color: var(--emerald); }
+.heart { color: var(--gold); margin: 0 auto 10px; }
+
+/* ---------- Q&A ---------- */
+.qa { display: grid; gap: 84px; }
+.qa-item { display: grid; gap: 26px; }
+.counter { display: flex; align-items: center; gap: 14px; font-family: var(--f-caps); font-size: 12px; letter-spacing: .2em; color: var(--ink-soft); }
+.counter::before, .counter::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.qa-q { text-align: center; font-size: clamp(26px, 6.6vw, 34px); line-height: 1.2; margin: 0; color: var(--emerald); text-wrap: balance; }
+.answers { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.answers.two { grid-template-columns: 1fr 1fr; }
+.ans { min-width: 0; }
+.ans b { font-family: var(--f-caps); font-weight: 600; font-size: 11.5px; letter-spacing: .26em; color: var(--gold); display: block; margin-bottom: 4px; }
+.ans p { margin: 0; font-style: italic; font-size: 19.5px; }
+.answers:not(.two) .ans { text-align: center; max-width: 36ch; margin: 0 auto; }
+.short { font-family: var(--f-script); font-size: 40px; color: var(--emerald); line-height: 1.1; }
+
+/* ---------- RSVP ---------- */
+.sheet { background: var(--paper); color: var(--ink); padding: 40px clamp(20px, 6vw, 46px); position: relative; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+.sheet::before { content: ""; position: absolute; inset: 9px; border: 1px solid var(--gold); pointer-events: none; }
+.sheet h2 { color: var(--emerald); }
+.sheet .lede { color: var(--ink-soft); }
+form { display: grid; gap: 20px; position: relative; }
+.field { display: grid; gap: 6px; }
+label.l, legend { font-family: var(--f-caps); font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft); }
+input[type=text], input[type=tel], textarea { width: 100%; font: inherit; font-size: 20px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--gold); border-radius: 0; padding: 6px 2px 8px; }
+#code { font-family: var(--f-caps); letter-spacing: .2em; text-transform: uppercase; }
+textarea { border: 1px solid var(--line); padding: 10px 12px; min-height: 76px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--emerald); }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choices.three { grid-template-columns: repeat(3, 1fr); }
+.choice { position: relative; min-width: 0; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.choice span { display: block; text-align: center; padding: 13px 8px; border: 1px solid var(--gold); background: #fff; font-size: 18px; line-height: 1.25; transition: background .2s, color .2s; }
+.choice span small { display: block; font-size: 14.5px; font-style: italic; opacity: .8; }
+.choice input:checked + span { background: var(--emerald); color: var(--paper); border-color: var(--emerald); }
+.choice input:checked + span small { color: var(--gold-hi); opacity: 1; }
+.choice input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+.error { color: #8a2c2c; font-style: italic; text-align: center; margin: 0; min-height: 1.2em; }
+.ticket { text-align: center; }
+.ticket .guest { font-family: var(--f-script); font-size: 42px; color: var(--emerald); margin: 6px 0 0; line-height: 1.1; }
+.ticket .seatno { font-family: var(--f-caps); font-weight: 600; font-size: clamp(76px, 24vw, 120px); line-height: 1; color: var(--emerald); margin: 12px 0 2px; font-variant-numeric: tabular-nums; }
+.ticket .seatlabel { font-family: var(--f-caps); font-size: 12px; letter-spacing: .3em; color: var(--gold); }
+.ticket .code { display: inline-block; margin-top: 12px; font-family: var(--f-caps); font-size: 14px; letter-spacing: .2em; padding: 6px 14px; border: 1px dashed var(--gold); }
+.ticket .note { font-style: italic; color: var(--ink-soft); max-width: 34ch; margin: 18px auto 24px; }
+.stack { display: grid; gap: 22px; }
+.cash { border: 1px solid var(--gold); background: #fff; padding: 24px 18px; display: grid; gap: 4px; text-align: center; }
+.cash .bank { font-family: var(--f-caps); font-size: 12px; letter-spacing: .24em; color: var(--ink-soft); }
+.cash .acct { font-family: var(--f-caps); font-weight: 600; font-size: clamp(28px, 8vw, 36px); letter-spacing: .1em; color: var(--emerald); font-variant-numeric: tabular-nums; user-select: all; }
+.cash .holder { font-size: 19px; }
+.cash .btn { justify-self: center; margin-top: 12px; padding: 12px 18px; font-size: 11.5px; }
+.cash .ref { font-size: 16px; font-style: italic; color: var(--ink-soft); margin-top: 8px; }
+
+/* ---------- footer, music ---------- */
+footer { text-align: center; padding-block: 64px 80px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); background: var(--emerald); color: var(--gold-hi); }
+footer .script { font-family: var(--f-script); font-size: 46px; color: var(--paper); display: block; }
+footer .d { font-family: var(--f-caps); font-size: 12px; letter-spacing: .34em; }
+footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34ch; margin: 18px auto 0; font-size: 17px; }
+.music { position: fixed; right: max(16px, calc(env(safe-area-inset-right, 0px) + 12px)); bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px)); z-index: 40;
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(251,249,243,.92); color: var(--emerald); cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+.music .bars { display: flex; gap: 3px; align-items: flex-end; height: 16px; }
+.music .bars i { width: 3px; background: currentColor; height: 5px; }
+.music.playing .bars i { animation: eq 1s ease-in-out infinite; }
+.music.playing .bars i:nth-child(2) { animation-delay: .2s; } .music.playing .bars i:nth-child(3) { animation-delay: .4s; }
+@keyframes eq { 0%,100% { height: 4px; } 50% { height: 16px; } }
+.music .label { position: absolute; right: 56px; white-space: nowrap; font-size: 14px; font-style: italic; background: rgba(251,249,243,.95); color: var(--emerald); padding: 4px 10px; border: 1px solid var(--line); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.music.show-label .label { opacity: 1; }
+
+@media (min-width: 760px) {
+  .rail .venue { flex-basis: 46%; }
+  .inner.wide { max-width: 940px; }
+  .hero img, .held img { object-position: center 30%; }
+}
+@media (max-width: 420px) {
+  body { font-size: 19px; }
+  .band { padding-block: 68px; }
+  .choices.three { grid-template-columns: 1fr; }
+  .answers.two { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .enter svg, .music.playing .bars i, .hashtag, .torchlight, .t-halo, .t-core, .t-flames path { animation: none; }
+  .ember { display: none; }
+  .cover, .tile img, .fabric { transition: none; }
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- ===== 1. Cover ===== -->
+<div class="cover" id="cover" role="dialog" aria-label="Wedding invitation">
+  <div class="cover-card">
+    <img src="img/5887.jpg" alt="Samuel and Petra in their traditional attire">
+    <div class="cover-top">
+      <span class="cv-label">A WEDDING INVITATION</span>
+      <span class="hashtag">#ÌtànnáOlúwa</span>
+      <span class="hashtag-gloss">(The Light That Comes From Heaven)</span>
+    </div>
+    <div class="cover-bottom">
+      <p>We look forward to celebrating with you.</p>
+      <button class="btn" type="button" id="open-invite">Open your invitation <span aria-hidden="true">→</span></button>
+      <p class="cover-sound" id="cover-sound">♪ Tap anywhere to hear the music</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2. Hero ===== -->
+<header class="hero" id="top">
+  <img src="img/5814.jpg" alt="Samuel and Petra smiling together">
+  <div class="torchlight" aria-hidden="true"></div>
+  <div class="torch" aria-hidden="true">
+    <svg viewBox="0 0 120 130" role="presentation">
+      <defs>
+        <radialGradient id="tg-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffe2a0" stop-opacity=".95"/>
+          <stop offset=".45" stop-color="#ffa53a" stop-opacity=".4"/>
+          <stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="tg-wood" x1="0" x2="1">
+          <stop offset="0" stop-color="#2f271d"/><stop offset=".45" stop-color="#6a5a43"/><stop offset="1" stop-color="#2a231a"/>
+        </linearGradient>
+        <radialGradient id="tg-core" cx="50%" cy="60%" r="55%">
+          <stop offset="0" stop-color="#fffbe8"/><stop offset=".5" stop-color="#ffd77a"/><stop offset="1" stop-color="#ff9425"/>
+        </radialGradient>
+        <linearGradient id="tg-flame" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#ff7418"/><stop offset=".55" stop-color="#ffb33b"/><stop offset="1" stop-color="#ffe9a8"/>
+        </linearGradient>
+        <linearGradient id="tg-iron" x1="0" x2="1">
+          <stop offset="0" stop-color="#2a2622"/><stop offset=".5" stop-color="#5b524a"/><stop offset="1" stop-color="#25211d"/>
+        </linearGradient>
+      </defs>
+      <circle class="t-halo" cx="60" cy="78" r="60" fill="url(#tg-glow)"/>
+      <!-- glowing core inside cage -->
+      <ellipse class="t-core" cx="60" cy="98" rx="25" ry="28" fill="url(#tg-core)"/>
+      <!-- flames -->
+      <g class="t-flames">
+        <path class="f1" d="M60 14 C70 38 86 52 82 80 C80 97 70 106 60 106 C50 106 40 97 38 80 C35 58 52 44 60 14Z" fill="url(#tg-flame)"/>
+        <path class="f2" d="M46 36 C51 54 58 64 56 86 C55 96 49 100 45 97 C38 90 38 66 46 36Z" fill="#ffae36" opacity=".9"/>
+        <path class="f3" d="M75 30 C76 52 85 64 80 86 C78 96 71 100 69 95 C65 84 71 62 75 30Z" fill="#ff8f22" opacity=".9"/>
+        <path class="f4" d="M60 46 C65 62 72 72 69 88 C68 97 64 102 60 102 C56 102 52 97 51 88 C49 74 56 64 60 46Z" fill="#fff3c8"/>
+      </g>
+    </svg>
+    <span class="ember" style="--x:-8px;--d:2.6s;--delay:0s"></span>
+    <span class="ember" style="--x:10px;--d:3.1s;--delay:.7s"></span>
+    <span class="ember" style="--x:-2px;--d:2.2s;--delay:1.4s"></span>
+    <span class="ember" style="--x:14px;--d:3.4s;--delay:2s"></span>
+    <span class="ember" style="--x:-14px;--d:2.9s;--delay:1s"></span>
+  </div>
+  <div class="hero-text">
+    <p class="countdown" id="countdown"></p>
+    <p class="eyebrow">A Wedding Invitation</p>
+    <h1 class="names">Samuel<span class="amp">&amp;</span>Petra</h1>
+    <p class="date">25 · 02 · 2027</p>
+    <p class="place">EGBEDA, LAGOS</p>
+    <a class="enter" href="#story">ENTER OUR STORY
+      <svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+  </div>
+</header>
+
+<!-- ===== 3. ÌTÀNNÁOLÚWA ===== -->
+<section class="band center" id="story">
+  <div class="inner">
+    <div class="fleuron" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 1c2 5 2 9 0 14-2-5-2-9 0-14zM11 12c-4-4-8-4-10-2 3 0 6 1 10 4zm0 0c4-4 8-4 10-2-3 0-6 1-10 4z" fill="currentColor"/><circle cx="11" cy="19" r="1.6" fill="currentColor"/></svg></div>
+    <h2 class="word">ÌTÀNNÁOLÚWA.</h2>
+    <p class="word-gloss">(The Light That Comes From Heaven)</p>
+    <p class="word-body">When we reminisce about our union, the providence and the palpable guidance of God we have experienced, within and without, we cannot fail to recognise that it has been the LORD holding us with HIS right hand.</p>
+    <figure class="polaroid bw tilt-l" style="margin-top:0">
+      <span class="tape" aria-hidden="true"></span>
+      <img src="img/5690.jpg" alt="Petra leaning over Samuel at a balcony, both laughing" loading="lazy">
+      <figcaption class="cap">held, always</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== 4. Held ===== -->
+<section class="held" aria-label="Forever has begun">
+  <img src="img/5812.jpg" alt="Petra resting her head against Samuel's" loading="lazy">
+  <div class="held-text">
+    <p class="small">Held by HIS right hand,</p>
+    <p class="big">forever has begun.</p>
+    <p class="thanks">THANK YOU FOR BEING PART OF OUR STORY 🤍</p>
+  </div>
+</section>
+
+<!-- ===== 5. Venues ===== -->
+<section class="band center" id="venue">
+  <div class="inner wide">
+    <p class="eyebrow">Thursday · 25 February 2027</p>
+    <h2>Come celebrate<br><em>with us.</em></h2>
+    <p class="lede">Three moments, one day.</p>
+    <div class="rail" id="rail" tabindex="0" aria-label="The three moments of the day">
+      <article class="venue">
+        <span class="num">I</span>
+        <span class="when">8:00 AM</span>
+        <h3>Traditional Wedding</h3>
+        <p class="where">Two families become one</p>
+      </article>
+      <article class="venue">
+        <span class="num">II</span>
+        <span class="when">11:00 AM</span>
+        <h3>Church Wedding</h3>
+        <p class="where">Our vows before God</p>
+      </article>
+      <article class="venue">
+        <span class="num">III</span>
+        <span class="when">12:00 PM</span>
+        <h3>Reception</h3>
+        <p class="where">Lunch, dancing and joy</p>
+      </article>
+    </div>
+    <div class="rail-nav">
+      <button type="button" class="rail-btn" id="rail-prev" aria-label="Previous moment">‹</button>
+      <span class="dots" id="rail-dots"><i class="on"></i><i></i><i></i></span>
+      <button type="button" class="rail-btn" id="rail-next" aria-label="Next moment">›</button>
+    </div>
+    <div class="place-card">
+      <span class="when">ALL THREE AT ONE VENUE</span>
+      <p class="addr">Egbeda, Lagos</p>
+      <a class="btn ghost maps" href="#" target="_blank" rel="noopener">Get directions</a>
+      <p class="tbc" style="margin-top:12px">The full venue address will be shared here before the day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. Order of the day ===== -->
+<section class="band" style="background:var(--paper-2)" id="programme">
+  <div class="inner">
+    <div class="center"><p class="eyebrow">Order of the Day</p><h2>How the day <em>unfolds.</em></h2></div>
+    <ol class="timeline" style="margin-top:34px">
+      <li><span class="meta">8:00 AM · ABOUT 3 HRS</span><h3>Traditional Wedding</h3><p>Both families come together as one</p></li>
+      <li><span class="meta">11:00 AM · 1 HR</span><h3>Church Wedding</h3><p>Vows before God and His people</p></li>
+      <li><span class="meta">12:00 PM · AFTERNOON</span><h3>Reception</h3><p>Lunch, dancing and celebration</p></li>
+    </ol>
+    <details class="drawer">
+      <summary><span><span class="t">VIEW FULL PROGRAMME</span><span class="s">Every moment of the day</span></span>
+        <svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></summary>
+      <div class="drawer-body" id="full-programme"></div>
+    </details>
+    <a class="cal" id="gcal" href="#" target="_blank" rel="noopener">
+      <span class="day"><small>FEB</small><b>25</b></span>
+      <span><span class="t">SAVE THE DATE</span><span class="s">Add to your Google Calendar</span></span>
+    </a>
+    <div class="cal-links"><a id="ics" href="#" download="samuel-petra-wedding.ics">Or download for Apple / Outlook calendar</a></div>
+  </div>
+</section>
+
+<!-- ===== 7. Good to know ===== -->
+<section class="band">
+  <div class="inner">
+    <div class="know">
+      <h2>Good to know</h2>
+      <div class="rule"></div>
+      <p><b>A full day of celebration:</b> the traditional wedding begins at <b>8:00 AM</b>. Kindly arrive from 7:45 AM.</p>
+      <p><em>Church at 11:00 AM, reception from 12:00 PM. Kindly keep time.</em></p>
+      <details>
+        <summary class="btn ghost" style="margin-top:12px;list-style:none">View more</summary>
+        <div class="more">
+          <div><b>One reply, one seat</b>Every reply reserves one seat in that guest's name. If someone is coming with you, ask them to reply too.</div>
+          <div><b>Your seat card</b>After you reply you'll see your seat number. Screenshot it and show it at the entrance.</div>
+          <div><b>Colours of the day</b>Green, gold and white. See the dress code below.</div>
+          <div><b>Venue</b>Egbeda, Lagos. The full address will be added here.</div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. Dress code ===== -->
+<section class="band center" style="padding-top:0">
+  <div class="inner">
+    <p class="eyebrow">Dress Code</p>
+    <h2>Come beautifully dressed<br><em>in the colours of our day.</em></h2>
+    <div class="fabric" id="fabric" aria-hidden="true"></div>
+    <p class="eyebrow" style="color:var(--ink-soft)">Colour Palette</p>
+    <div class="swatches" id="swatches"></div>
+    <p class="wear" id="wear"></p>
+  </div>
+</section>
+
+<!-- ===== 9. Moments ===== -->
+<section class="band center" style="background:var(--paper-2)" id="moments-sec">
+  <div class="inner">
+    <h2>A few moments<br><em>along the way.</em></h2>
+    <p class="lede">Some ordinary. Some unforgettable. All part of the story that brought us here.</p>
+    <div class="grid" id="moments"></div>
+  </div>
+</section>
+
+<!-- ===== 10. Who are these two ===== -->
+<section class="band">
+  <div class="inner">
+    <div class="center"><p class="eyebrow">Beyond the Invitation</p><h2>Okay, but who<br>are <em>these two?</em> 😂</h2></div>
+    <div class="qa" id="qa" style="margin-top:48px"></div>
+  </div>
+</section>
+
+<!-- ===== 11. RSVP, seat, gifts ===== -->
+<section class="band green" id="rsvp">
+  <div class="inner stack">
+    <div class="center"><p class="eyebrow">Kindly Reply</p><h2>Will you <em>join us?</em></h2>
+      <p class="lede">Please reply by <span id="deadline">31 January 2027</span>. Accepting reserves a seat in your name.</p></div>
+
+    <div class="sheet" id="rsvp-sheet">
+      <form id="rsvp-form" novalidate>
+        <div class="field"><label class="l" for="name">Full name</label>
+          <input id="name" type="text" autocomplete="name" placeholder="As it should appear on your seat"></div>
+        <div class="field"><label class="l" for="phone">Phone (WhatsApp)</label>
+          <input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="080…"></div>
+        <fieldset><legend>Will you attend?</legend>
+          <div class="choices">
+            <label class="choice"><input id="att-yes" type="radio" name="attending" value="yes"><span>Joyfully accepts<small>I'll be there</small></span></label>
+            <label class="choice"><input id="att-no" type="radio" name="attending" value="no"><span>Sending love from afar<small>With you in prayer</small></span></label>
+          </div></fieldset>
+        <fieldset><legend>Guest of</legend>
+          <div class="choices three">
+            <label class="choice"><input id="side-groom" type="radio" name="side" value="Groom"><span>The Groom</span></label>
+            <label class="choice"><input id="side-bride" type="radio" name="side" value="Bride"><span>The Bride</span></label>
+            <label class="choice"><input id="side-both" type="radio" name="side" value="Both"><span>Both</span></label>
+          </div></fieldset>
+        <p class="error" id="form-error" role="alert"></p>
+        <button class="btn solid" type="submit" id="submit">Send my reply</button>
+      </form>
+    </div>
+
+    <div class="sheet ticket" id="ticket" hidden aria-live="polite">
+      <p class="eyebrow">Your seat is reserved</p>
+      <p class="guest" id="t-guest"></p>
+      <div class="seatno" id="t-seat"></div>
+      <div class="seatlabel">RESERVED SEAT NUMBER</div>
+      <div class="code" id="t-code"></div>
+      <p class="note" id="t-note">Please screenshot this card and show it at the entrance on the day.</p>
+      <button class="btn solid" type="button" id="to-gifts">Continue to gifts</button>
+    </div>
+
+    <div class="sheet ticket" id="declined" hidden aria-live="polite">
+      <p class="eyebrow">Thank you</p>
+      <p class="guest" id="d-guest"></p>
+      <p class="note">We'll miss you on the day, and we're grateful you let us know. If you'd still like to bless us, our gift details are below.</p>
+      <button class="btn ghost" type="button" id="to-gifts-2">See gift details</button>
+    </div>
+
+    <div class="sheet" id="gifts" hidden>
+      <div class="center"><p class="eyebrow">Gifts</p><h2>With <em>gratitude.</em></h2>
+        <p class="lede">Your presence is the gift we treasure most. For those who wish to give, here is how.</p></div>
+      <div class="cash">
+        <span class="bank">PROVIDUS BANK</span>
+        <span class="acct" id="acct-no">6511588215</span>
+        <span class="holder">Afariogun Samuel Oluwafemi</span>
+        <button class="btn ghost" type="button" id="copy-acct">Copy account number</button>
+        <span class="ref">Kindly use your name as the transfer reference.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="script">Samuel &amp; Petra</span>
+  <span class="d">25 · 02 · 2027 · EGBEDA, LAGOS</span>
+  <p class="verse">"Fear thou not; for I am with thee… I will uphold thee with the right hand of my righteousness." Isaiah 41:10</p>
+</footer>
+
+<button class="music" id="music" type="button" aria-label="Play music" hidden>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
+<script>
+/* ================== EDIT THESE ================== */
+// Google Apps Script web-app URL (ends in /exec). Empty = preview mode, nothing saved.
+const RSVP_ENDPOINT = "";
+
+const VENUE_QUERY = "Egbeda, Lagos";
+
+// Piano plays above "A few moments along the way"; the second song plays from
+// there down. Scrolling back up fades back to the piano.
+const TRACKS = { intro: "music/love-divine.mp3", first: "music/be-thou-my-vision.mp3", second: "music/for-you.mp3" };
+const FADE_SECONDS = 4;
+
+const PROGRAMME = [
+  { title: "Traditional Wedding", time: "8:00 AM", items: [
+    "Guests arrive and are seated (from 7:45 AM)",
+    "Opening prayer",
+    "Arrival and introduction of both families",
+    "The groom and his family pay homage to the bride's family",
+    "Reading of the proposal and acceptance letters",
+    "Presentation of the bride price and items",
+    "Entrance of the bride, who finds her groom",
+    "Prayers and blessings from both families",
+    "Exchange of gifts and closing prayer",
+  ]},
+  { title: "Church Wedding", time: "11:00 AM", items: [
+    "Processional",
+    "Call to worship",
+    "Opening hymn",
+    "Prayer of invocation",
+    "Scripture readings",
+    "Sermon on Christian marriage",
+    "Declaration of intent",
+    "Exchange of vows",
+    "Exchange of rings",
+    "Pronouncement of marriage",
+    "Prayer of blessing over the couple",
+    "Signing of the register",
+    "Closing hymn",
+    "Benediction",
+    "Recessional",
+  ]},
+  { title: "Reception", time: "12:00 PM", items: [
+    "Guests are seated",
+    "Opening prayer",
+    "Introduction of the chairman and special guests",
+    "Grand entrance of the couple",
+    "The couple's first dance",
+    "Chairman's remarks",
+    "Toast to the couple",
+    "Cutting of the cake",
+    "Lunch is served",
+    "Thank-you from the couple",
+    "Dancing and celebration",
+    "Closing prayer and vote of thanks",
+  ]},
+];
+
+const COLOURS = [
+  { name: "Emerald", hex: "#1f5a40", wear: "Emerald green: the colour of the day. Lovely in lace, aso-oke, a gele or a tie." },
+  { name: "Gold", hex: "#c9a24c", wear: "Gold: for accents. A gele, a cap, jewellery, a pocket square or shoes." },
+  { name: "White", hex: "#f7f5ef", wear: "White: crisp and clean. Pair it with green or gold, so the bride keeps the full white." },
+];
+
+const MOMENTS = [
+  { img: "5817", cap: "Swept off her feet" },
+  { img: "5650", cap: "Main characters" },
+  { img: "5739", cap: "Walking into forever", wide: true },
+  { img: "5929", cap: "Her smile, our favourite colour" },
+  { img: "5932", cap: "Agbada and quiet confidence" },
+  { reveal: true, q: "Who is more romantic of the two? 😂", a: "Lol, we are both freshman students. We are resuming classes to learn. 🤍" },
+  { img: "5641", cap: "Very us" },
+  { img: "5862", cap: "The bride" },
+  { img: "5861", cap: "The groom" },
+  { img: "5895", cap: "Two families, one story" },
+  { img: "5709", cap: "In step, always" },
+  { img: "5824", cap: "Where it all looks like forever" },
+  { img: "5908", cap: "Trad ready" },
+];
+
+// Q&A. "her" is Petra's answer, "him" is Samuel's (leave "" until ready).
+const QA = [
+  { q: "How and where did you first meet?", img: "5815",
+    her: "On the same NYSC group. We'd just finished orientation and were sharing PPA updates. I posted about a course I was taking and he DM'd to ask about it. Same set, same camp, and we never once saw each other. We became friends in 2022.", him: "" },
+  { q: "First impression?", img: "5885",
+    her: "Mmmm, a church boy. So devoted, always bringing God into our conversations. Calm, a sweet talker, a very good listener. I could tell him anything. Also, he was dark skinned, lol.", him: "" },
+  { q: "Who showed interest first?", img: "5847", short: "Him. 😂",
+    her: "I was single for a while and wasn't sure about a relationship. We'd talk once a month and it would be bomb. He was actively trying to know me, calling me some beautiful pet names.", him: "" },
+  { q: "When did you know this was more than friendship?", img: "5621",
+    her: "August 2024 🙈. We hadn't even met. I'd look forward to his texts and calls and rush home from work so I could jump on a call with him 😂", him: "" },
+  { q: "Did he look like you expected when you first saw him?", img: "5767", short: "No. He looked better. 🤭",
+    her: "We finally met in September 2024. I was so shy I couldn't look him in the face 😂", him: "" },
+  { q: "The first date?", img: "5900",
+    her: "Two places in Yaba. We went to the first one, then walked to the second because it was close by 😂", him: "" },
+  { q: "Who is the bigger gist lover?", img: "5786", short: "Me. Obviously.",
+    her: "Femi didn't like small talk at first, but I have initiated him. He now enjoys gist with me 😂", him: "" },
+  { q: "One embarrassing moment?", img: "5661",
+    her: "I was giving him hot gist one hot afternoon and he started sneezing. I told him to stop and listen to me 😩😩😩", him: "" },
+  { q: "How did you know he was the one?", img: "5742",
+    her: "In 2025. We shared the same values on marriage and family. I saw how he leads, how he resolves conflict, and how he centres everything on pleasing God. And how happy he makes me. I just knew 🙈", him: "" },
+  { q: "What kind of home do you hope to build?", img: "5943", short: "A home built on Christ.",
+    her: "A home that will do the will of God.", him: "" },
+];
+/* ================================================= */
+
+const $ = (id) => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const WEDDING = new Date("2027-02-25T08:00:00+01:00");
+
+/* ---------- cover + music ---------- */
+const musicBtn = $("music");
+const intro = new Audio(TRACKS.intro), first = new Audio(TRACKS.first), second = new Audio(TRACKS.second);
+intro.loop = true; first.loop = true; second.loop = true; intro.preload = "auto"; first.preload = "auto"; second.preload = "auto";
+let ctx = null, g0 = null, g1 = null, g2 = null, started = false, paused = false, introOn = false;
+let target = "first";   // which song the guest should hear right now
+let fadeGen = 0;
+
+// Web Audio gains fade smoothly on iPhone too (iOS ignores audio.volume).
+function setupGraph() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (ctx) return;
+    ctx = new AC();
+    g0 = ctx.createGain(); g1 = ctx.createGain(); g2 = ctx.createGain(); g2.gain.value = 0;
+    ctx.createMediaElementSource(intro).connect(g0).connect(ctx.destination);
+    ctx.createMediaElementSource(first).connect(g1).connect(ctx.destination);
+    ctx.createMediaElementSource(second).connect(g2).connect(ctx.destination);
+  } catch { ctx = null; }
+}
+function setPlaying(p) { musicBtn.classList.toggle("playing", p); musicBtn.setAttribute("aria-label", p ? "Pause music" : "Play music"); }
+const active = () => (target === "second" ? second : first);
+
+function startMusic() {
+  if (started) return;
+  started = true;
+  setupGraph();
+  if (ctx) ctx.resume(); else second.volume = 0;
+  if (introOn) {
+    // Fade the cover song out as the first song fades in.
+    introOn = false; $("cover-sound").hidden = true;
+    if (ctx) {
+      const t = ctx.currentTime;
+      g0.gain.setValueAtTime(g0.gain.value, t); g0.gain.linearRampToValueAtTime(0, t + 2.5);
+      g1.gain.setValueAtTime(0, t); g1.gain.linearRampToValueAtTime(1, t + 2.5);
+      setTimeout(() => intro.pause(), 2800);
+    } else intro.pause();
+  }
+  first.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+  // Unlock the second song inside this tap so it can start later on phones.
+  second.play().then(() => { if (target !== "second") { second.pause(); second.currentTime = 0; } }).catch(() => {});
+  musicBtn.hidden = false;
+  checkSection();
+}
+
+// Fade from one song to the other. Each song resumes where it left off.
+function fadeTo(which) {
+  if (!started || which === target) return;
+  target = which;
+  const inn = which === "second" ? second : first;
+  const out = which === "second" ? first : second;
+  const gIn = which === "second" ? g2 : g1;
+  const gOut = which === "second" ? g1 : g2;
+  const gen = ++fadeGen;
+  if (paused) {
+    out.pause();
+    if (ctx) { gIn.gain.value = 1; gOut.gain.value = 0; } else { inn.volume = 1; out.volume = 0; }
+    return;
+  }
+  inn.play().catch(() => {});
+  if (ctx) {
+    const t = ctx.currentTime;
+    gOut.gain.cancelScheduledValues(t); gOut.gain.setValueAtTime(gOut.gain.value, t); gOut.gain.linearRampToValueAtTime(0, t + FADE_SECONDS);
+    gIn.gain.cancelScheduledValues(t); gIn.gain.setValueAtTime(gIn.gain.value, t); gIn.gain.linearRampToValueAtTime(1, t + FADE_SECONDS);
+  } else {
+    const v0in = inn.volume, v0out = out.volume, steps = FADE_SECONDS * 10; let i = 0;
+    const id = setInterval(() => {
+      if (gen !== fadeGen) return clearInterval(id);
+      i++; const k = Math.min(1, i / steps);
+      inn.volume = v0in + (1 - v0in) * k; out.volume = v0out * (1 - k);
+      if (k >= 1) clearInterval(id);
+    }, 100);
+  }
+  setTimeout(() => { if (gen === fadeGen && !paused) out.pause(); }, FADE_SECONDS * 1000 + 300);
+}
+
+musicBtn.addEventListener("click", async () => {
+  if (!started) return startMusic();
+  if (paused) {
+    paused = false;
+    if (ctx) await ctx.resume();
+    active().play().catch(() => {});
+    setPlaying(true);
+  } else {
+    paused = true;
+    first.pause(); second.pause();
+    setPlaying(false);
+  }
+});
+first.addEventListener("error", () => { if (!started) musicBtn.hidden = true; });
+
+// Cover song: phones only allow sound after a tap, so it starts on the first
+// touch anywhere on the cover (or straight away where the browser allows it).
+function startIntro() {
+  if (introOn || started) return;
+  introOn = true;
+  setupGraph();
+  if (ctx) ctx.resume();
+  intro.play().then(() => { $("cover-sound").hidden = true; }).catch(() => { introOn = false; });
+}
+intro.play().then(() => { introOn = true; $("cover-sound").hidden = true; }).catch(() => {});
+$("cover").addEventListener("pointerdown", (e) => { if (!e.target.closest("#open-invite")) startIntro(); });
+
+function openInvite() {
+  $("cover").classList.add("gone");
+  document.body.classList.remove("locked");
+  startMusic();
+}
+$("open-invite").addEventListener("click", openInvite);
+
+// Above "A few moments along the way": piano. From there down: the second song.
+function checkSection() {
+  const below = $("moments-sec").getBoundingClientRect().top < innerHeight * 0.75;
+  fadeTo(below ? "second" : "first");
+}
+addEventListener("scroll", checkSection, { passive: true });
+
+/* ---------- countdown ---------- */
+(() => {
+  const d = Math.ceil((WEDDING - new Date()) / 86400000);
+  $("countdown").textContent = d > 1 ? d + " DAYS TO GO" : d === 1 ? "TOMORROW" : d === 0 ? "TODAY" : "";
+})();
+
+/* ---------- maps ---------- */
+document.querySelectorAll(".maps").forEach(a => a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(VENUE_QUERY));
+
+/* ---------- moments rail ---------- */
+{
+  const rail = $("rail"), cards = [...rail.children], dots = [...$("rail-dots").children];
+  const go = (i) => cards[Math.max(0, Math.min(cards.length - 1, i))].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest", inline: "center" });
+  const current = () => {
+    const mid = rail.scrollLeft + rail.clientWidth / 2;
+    let best = 0, d = Infinity;
+    cards.forEach((c, i) => { const dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = i; } });
+    return best;
+  };
+  rail.addEventListener("scroll", () => { const i = current(); dots.forEach((dot, j) => dot.classList.toggle("on", i === j)); }, { passive: true });
+  $("rail-prev").addEventListener("click", () => go(current() - 1));
+  $("rail-next").addEventListener("click", () => go(current() + 1));
+  rail.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(current() + 1); if (e.key === "ArrowLeft") go(current() - 1); });
+}
+
+/* ---------- programme ---------- */
+PROGRAMME.forEach(block => {
+  const div = document.createElement("div"); div.className = "order-block";
+  const h = document.createElement("h4");
+  const t1 = document.createElement("span"); t1.textContent = block.title.toUpperCase();
+  const t2 = document.createElement("span"); t2.textContent = block.time;
+  h.append(t1, t2);
+  const ol = document.createElement("ol");
+  block.items.forEach(it => { const li = document.createElement("li"); li.textContent = it; ol.appendChild(li); });
+  div.append(h, ol); $("full-programme").appendChild(div);
+});
+const tbc = document.createElement("p"); tbc.className = "tbc"; tbc.textContent = "Names of ministers and speakers will be added closer to the day.";
+$("full-programme").appendChild(tbc);
+
+/* ---------- calendar ---------- */
+(() => {
+  const details = "Traditional wedding 8:00 AM, church 11:00 AM, reception 12:00 PM. Egbeda, Lagos.";
+  $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Samuel & Petra's Wedding") +
+    "&dates=20270225T070000Z/20270225T160000Z&details=" + encodeURIComponent(details) + "&location=" + encodeURIComponent(VENUE_QUERY);
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SamuelPetra//EN","BEGIN:VEVENT","UID:samuel-petra-20270225","DTSTAMP:20261214T000000Z",
+    "DTSTART:20270225T070000Z","DTEND:20270225T160000Z","SUMMARY:Samuel & Petra's Wedding","LOCATION:Egbeda\\, Lagos",
+    "DESCRIPTION:" + details.replace(/,/g, "\\,"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  $("ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+})();
+
+/* ---------- dress code ---------- */
+function pickColour(i) {
+  const c = COLOURS[i];
+  $("fabric").style.backgroundColor = c.hex;
+  $("wear").textContent = c.wear;
+  document.querySelectorAll(".swatch").forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+}
+COLOURS.forEach((c, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "swatch";
+  const dot = document.createElement("span"); dot.style.background = c.hex;
+  b.append(dot, document.createTextNode(c.name));
+  b.addEventListener("click", () => pickColour(i));
+  $("swatches").appendChild(b);
+});
+pickColour(0);
+
+/* ---------- moments ---------- */
+MOMENTS.forEach(m => {
+  if (m.reveal) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "reveal-tile";
+    const inner = document.createElement("span");
+    inner.innerHTML = '<svg class="heart" width="44" height="40" viewBox="0 0 44 40" aria-hidden="true"><path d="M22 37S3 25 3 13a9 9 0 0 1 19-4 9 9 0 0 1 19 4c0 12-19 24-19 24z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+    const q = document.createElement("span"); q.className = "q"; q.textContent = m.q;
+    const h = document.createElement("span"); h.className = "hint"; h.textContent = "TAP TO REVEAL";
+    inner.append(q, h); b.appendChild(inner);
+    b.addEventListener("click", () => { h.className = "a"; h.textContent = m.a; h.style.marginTop = "10px"; h.style.display = "block"; }, { once: true });
+    $("moments").appendChild(b); return;
+  }
+  const f = document.createElement("figure"); f.className = "tile" + (m.wide ? " wide" : "");
+  const img = document.createElement("img"); img.src = "img/" + m.img + ".jpg"; img.alt = m.cap; img.loading = "lazy";
+  const cap = document.createElement("figcaption"); cap.textContent = m.cap;
+  f.append(img, cap); $("moments").appendChild(f);
+});
+
+/* ---------- Q&A ---------- */
+QA.forEach((item, i) => {
+  const wrap = document.createElement("article"); wrap.className = "qa-item";
+  const c = document.createElement("div"); c.className = "counter";
+  c.textContent = String(i + 1).padStart(2, "0") + " / " + String(QA.length).padStart(2, "0");
+  const pol = document.createElement("figure"); pol.className = "polaroid " + (i % 2 ? "tilt-r" : "tilt-l"); pol.style.margin = "0 auto";
+  pol.innerHTML = '<span class="tape" aria-hidden="true"></span>';
+  const img = document.createElement("img"); img.src = "img/" + item.img + ".jpg"; img.alt = "Samuel and Petra"; img.loading = "lazy";
+  pol.appendChild(img);
+  const q = document.createElement("h3"); q.className = "qa-q"; q.textContent = item.q;
+  const answers = document.createElement("div"); answers.className = "answers" + (item.him ? " two" : "");
+  const addAns = (who, text) => {
+    const a = document.createElement("div"); a.className = "ans";
+    const b = document.createElement("b"); b.textContent = who;
+    const p = document.createElement("p"); p.textContent = text;
+    a.append(b, p); answers.appendChild(a);
+  };
+  if (item.him) addAns("SAMUEL", item.him);
+  addAns("PETRA", item.her);
+  wrap.append(c, pol, q);
+  if (item.short) { const s = document.createElement("p"); s.className = "short center"; s.style.margin = "0"; s.textContent = item.short; wrap.appendChild(s); }
+  wrap.appendChild(answers);
+  $("qa").appendChild(wrap);
+});
+
+/* ---------- RSVP ---------- */
+
+function previewStore() { try { return JSON.parse(localStorage.getItem("sp-preview") || "[]"); } catch { return []; } }
+function previewSave(list) { try { localStorage.setItem("sp-preview", JSON.stringify(list)); } catch {} }
+const digits = (p) => String(p).replace(/\D/g, "").slice(-10);
+
+async function call(payload) {
+  if (RSVP_ENDPOINT) {
+    try {
+      const r = await fetch(RSVP_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      return await r.json();
+    } catch { return { ok: false, error: "We couldn't reach the RSVP service. Check your connection and try again." }; }
+  }
+  // Preview mode: mimic the backend in this browser only.
+  const list = previewStore();
+  const found = list.find(r => digits(r.phone) === digits(payload.phone) && r.attending);
+  if (payload.action === "lookup") return found ? { ok: true, attending: true, seat: found.seat, code: found.code, name: found.name, existing: true } : { ok: false, error: "We couldn't find a reply with that number." };
+  if (found) return { ok: true, attending: true, seat: found.seat, code: found.code, name: found.name, existing: true };
+  const attending = payload.attending === "yes";
+  const seat = attending ? list.filter(r => r.attending).length + 1 : "";
+  const code = attending ? "SP-" + String(seat).padStart(3, "0") : "";
+  list.push({ ...payload, attending, seat, code }); previewSave(list);
+  return { ok: true, attending, seat, code };
+}
+
+function showResult(res, name) {
+  $("rsvp-sheet").hidden = true;
+  $("gifts").hidden = false;
+  if (res.attending) {
+    $("t-guest").textContent = res.name || name;
+    $("t-seat").textContent = String(res.seat).padStart(3, "0");
+    $("t-code").textContent = "RSVP " + res.code;
+    if (res.existing) $("t-note").textContent = "Welcome back. Here is the seat reserved in your name. Please screenshot this card and show it at the entrance.";
+    $("ticket").hidden = false; $("ticket").scrollIntoView({ block: "center" });
+  } else {
+    $("d-guest").textContent = name; $("declined").hidden = false; $("declined").scrollIntoView({ block: "center" });
+  }
+}
+
+$("rsvp-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = $("form-error");
+  const d = {
+    action: "rsvp",
+    name: $("name").value.trim(),
+    phone: $("phone").value.trim(),
+    attending: (document.querySelector("input[name=attending]:checked") || {}).value || "",
+    side: (document.querySelector("input[name=side]:checked") || {}).value || "",
+  };
+  if (!d.name) { err.textContent = "Please enter your full name."; $("name").focus(); return; }
+  if (digits(d.phone).length < 7) { err.textContent = "Please enter a phone number we can reach you on."; $("phone").focus(); return; }
+  if (!d.attending) { err.textContent = "Please let us know whether you will attend."; return; }
+  if (!d.side) { err.textContent = "Please choose whose guest you are."; return; }
+  err.textContent = "";
+  const btn = $("submit"); btn.disabled = true; btn.textContent = "Sending…";
+  const res = await call(d);
+  btn.disabled = false; btn.textContent = "Send my reply";
+  if (!res || !res.ok) { err.textContent = (res && res.error) || "Something went wrong. Please try again."; return; }
+  showResult(res, d.name);
+});
+
+
+/* ---------- gifts ---------- */
+function showGifts() { $("gifts").hidden = false; $("gifts").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+$("to-gifts").addEventListener("click", showGifts);
+$("to-gifts-2").addEventListener("click", showGifts);
+$("copy-acct").addEventListener("click", async (e) => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText("6511588215"); b.textContent = "Copied"; }
+  catch { const r = document.createRange(); r.selectNodeContents($("acct-no")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected. Press copy"; }
+  setTimeout(() => (b.textContent = "Copy account number"), 2200);
+});
+</script>
+</body>
+</html>
