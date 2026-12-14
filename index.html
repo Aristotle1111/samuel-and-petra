@@ -127,7 +127,9 @@ footer .crest { width: 58px; height: 58px; color: var(--gold-hi); margin-bottom:
 /* Families */
 .families { background: var(--paper-2); }
 .fam-card { max-width: 520px; margin: 0 auto; background: var(--paper); padding: 46px clamp(18px, 6vw, 40px) 42px; border: 1px solid var(--gold); outline: 1px solid var(--line); outline-offset: -9px; box-shadow: 0 14px 34px rgba(20,61,44,.1); }
-.fam { font-family: var(--f-caps); font-weight: 500; font-size: clamp(19px, 5.4vw, 25px); letter-spacing: .08em; color: var(--emerald); margin: 0; }
+.fam { font-family: var(--f-caps); font-weight: 500; font-size: clamp(17px, 4.8vw, 25px); letter-spacing: .06em; line-height: 1.35; color: var(--emerald); margin: 0; }
+footer .contact { font-family: var(--f-caps); font-size: 12px; letter-spacing: .2em; margin: 18px 0 0; }
+footer .contact a { color: var(--gold-hi); text-decoration: none; border-bottom: 1px solid rgba(220,192,126,.5); }
 .fam-and { font-family: var(--f-script); font-size: 30px; line-height: 1.2; color: var(--gold); margin: 0; }
 .request { font-style: italic; color: var(--ink-soft); margin: 20px auto 16px; max-width: 30ch; }
 .couple { font-family: var(--f-script); font-size: clamp(38px, 10.5vw, 52px); line-height: 1.12; color: var(--emerald); margin: 0 0 16px; }
@@ -142,8 +144,10 @@ footer .crest { width: 58px; height: 58px; color: var(--gold-hi); margin-bottom:
   border: 1px solid var(--gold-hi); outline: 1px solid rgba(220,192,126,.4); outline-offset: -7px;
   overflow: hidden; display: flex; flex-direction: column;
 }
-.cover-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-.cover-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,30,21,.45) 0%, rgba(10,30,21,0) 22%, rgba(10,30,21,0) 50%, rgba(10,30,21,.92) 82%); }
+.cover-card { background: #0a1e15; }
+/* Photo sits lower so the heading stays above our heads, not across them. */
+.cover-card img { position: absolute; left: 0; top: var(--photo-drop, 10%); width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.cover-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0a1e15 0%, #0a1e15 var(--photo-drop, 10%), rgba(10,30,21,0) calc(var(--photo-drop, 10%) + 9%), rgba(10,30,21,0) 50%, rgba(10,30,21,.92) 82%); }
 .cover-top, .cover-bottom { position: relative; z-index: 1; color: var(--paper); }
 .cover-top { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22px 20px; }
 .cv-label { font-family: var(--f-caps); font-size: 11px; letter-spacing: .3em; margin-bottom: 8px; }
@@ -510,9 +514,9 @@ footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34c
     <text x="60" y="107" text-anchor="middle" font-family="Cinzel, serif" font-size="6.2" letter-spacing="1.6" fill="currentColor">MMXXVII</text>
   </svg>
     <p class="eyebrow">Together with their families</p>
-    <p class="fam">Mr &amp; Mrs Afariogun</p>
+    <p class="fam">Mr Victor &amp;<br>Mrs Folashade Afariogun</p>
     <p class="fam-and">and</p>
-    <p class="fam">Mr &amp; Mrs Ehize</p>
+    <p class="fam">Pastor Anthony &amp;<br>Mrs Rachel Ehize</p>
     <p class="request">request the honour of your presence at the marriage of their children</p>
     <p class="couple"><span>Samuel Oluwafemi</span><span class="amp">&amp;</span><span>Petra Osaro</span></p>
     <p class="when">Thursday, the twenty-fifth of February<br>two thousand and twenty-seven</p>
@@ -735,6 +739,7 @@ footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34c
   <span class="script">Samuel &amp; Petra</span>
   <span class="d">25 · 02 · 2027 · EGBEDA, LAGOS</span>
   <p class="verse">"Fear thou not; for I am with thee… I will uphold thee with the right hand of my righteousness." Isaiah 41:10</p>
+  <p class="contact">Enquiries: <a href="tel:+2347064363558">0706 436 3558</a></p>
 </footer>
 
 <button class="music" id="music" type="button" aria-label="Play music" hidden>
