@@ -147,6 +147,8 @@ footer .crest { width: 58px; height: 58px; color: var(--gold-hi); margin-bottom:
 .fam { font-family: var(--f-caps); font-weight: 500; font-size: clamp(17px, 4.8vw, 25px); letter-spacing: .06em; line-height: 1.35; color: var(--emerald); margin: 0; }
 footer .contact { font-family: var(--f-caps); font-size: 12px; letter-spacing: .2em; margin: 18px 0 0; }
 footer .contact a { color: var(--gold-hi); text-decoration: none; border-bottom: 1px solid rgba(220,192,126,.5); }
+.fam-card .when { font-family: var(--f-caps); font-size: 17px; letter-spacing: .18em; color: var(--emerald); margin: 6px 0 8px; }
+.fam-of { font-family: var(--f-body); font-style: italic; font-size: 17px; color: var(--ink-soft); margin: 0 0 2px; }
 .fam-and { font-family: var(--f-script); font-size: 30px; line-height: 1.2; color: var(--gold); margin: 0; }
 .request { font-style: italic; color: var(--ink-soft); margin: 20px auto 16px; max-width: 30ch; }
 .couple { font-family: var(--f-script); font-size: clamp(38px, 10.5vw, 52px); line-height: 1.12; color: var(--emerald); margin: 0 0 16px; }
@@ -520,13 +522,15 @@ footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34c
 <section class="band center families" id="families">
   <div class="fam-card">
     <svg class="crest" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6 L96 17 V52 C96 76 81 92 60 103 C39 92 24 76 24 52 V17 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M60 12.5 L90 21.8 V52 C90 72 77.5 85.5 60 95.5 C42.5 85.5 30 72 30 52 V21.8 Z" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/><path d="M60 26 V84" stroke="currentColor" stroke-width="1"/><path d="M60 20.5 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z M60 84 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z" fill="currentColor"/><path d="M34 112.5 H50 M70 112.5 H86" stroke="currentColor" stroke-width=".6"/><text x="44.5" y="65" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="27" fill="currentColor">S</text><text x="76" y="65" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="27" fill="currentColor">P</text><text x="60" y="115" text-anchor="middle" font-family="Cinzel, serif" font-size="6.6" letter-spacing="1.4" fill="currentColor">MMXXVII</text></svg>
-    <p class="eyebrow">Together with their families</p>
-    <p class="fam">Mr Victor &amp;<br>Mrs Folashade Afariogun</p>
-    <p class="fam-and">and</p>
+    <p class="eyebrow">With the blessing of God</p>
+    <p class="fam-of">The family of</p>
     <p class="fam">Pastor Anthony &amp;<br>Mrs Rachel Ehize</p>
+    <p class="fam-and">and</p>
+    <p class="fam-of">The family of</p>
+    <p class="fam">Mr Victor &amp;<br>Mrs Folashade Afariogun</p>
     <p class="request">request the honour of your presence at the marriage of their children</p>
-    <p class="couple"><span>Samuel Oluwafemi</span><span class="amp">&amp;</span><span>Petra Osaro</span></p>
-    <p class="when">Thursday, the twenty-fifth of February<br>two thousand and twenty-seven</p>
+    <p class="couple"><span>Petra Osaro</span><span class="amp">&amp;</span><span>Samuel Oluwafemi</span></p>
+    <p class="when">Thursday · 25 · 02 · 2027</p>
     <p class="where">EGBEDA, LAGOS</p>
   </div>
 </section>
@@ -826,31 +830,31 @@ const MOMENTS = [
 // Q&A. "her" is Petra's answer, "him" is Samuel's (leave "" until ready).
 const QA = [
   { q: "How and where did you first meet?", img: "5815",
-    her: "In the same NYSC group. We'd just finished orientation and were sharing PPA updates. I posted about a course I was taking and he DM'd to ask about it. Same set, same camp, and we never once saw each other. We became friends in 2022.", him: "I should have seen Petra at NYSC camp in 2022, but I didn't. Not even at an inter-platoon event we both took part in. After camp, I was trying to make the most of my service year, so I joined those extra groups to connect with other corps members of my batch. There I found a fellow corps member talking about a Data Analysis course on Coursera. In good faith, I DM'd to learn more. From learning more to being friends, then fast-forward to an evening in Yaba." },
+    her: "We were in the same NYSC group. We had just completed our three weeks of orientation and were sharing PPA updates. I posted something about a course I was taking at the time, and he DM'd me to make enquiries about it. We talked about camp and the course, since we were in the same set and the same camp but never saw each other. We became friends in 2022, and saw each other for the first time in September 2024.", him: "I should have seen Petra at NYSC camp in 2022, but I didn't. Not even at an inter-platoon event we both took part in. After camp, I was trying to make the most of my service year, so I joined those extra groups to connect with other corps members of my batch. There I found a fellow corps member talking about a Data Analysis course on Coursera. In good faith, I DM'd to learn more. From learning more to being friends, then fast-forward to an evening in Yaba." },
   { q: "First impression?", img: "5885",
-    her: "Mmmm, a church boy. So devoted, always bringing God into our conversations. Calm, a sweet talker, a very good listener. I could tell him anything. Also, he was dark-skinned, lol.", him: "A kind lady, from how relaxed our chats were. Beyond that, we started chatting in August 2022 and by November she was already giving me a birthday gift." },
+    her: "Mmmm, I actually saw him as a church boy. He was so devoted and always bringing God into our conversations. He was very calm and also a sweet talker. He was a very good listener; I could tell him anything. Also, he was dark-skinned, lol.", him: "A kind lady, from how relaxed our chats were. Beyond that, we started chatting in August 2022 and by November she was already giving me a birthday gift." },
   { q: "Who showed interest first?", img: "5847",
-    her: "Him. 😂 I was single for a while and wasn't sure about a relationship. We'd talk once a month and it would be bomb. He was actively trying to get to know me, calling me some beautiful pet names.", him: "I am a motion man, and one of the things I do best is move 😂. And I can be very detailed with it: good conversations, meaningful friendship, then the eventual." },
+    her: "He did 😂😂😂 I was single for a while and wasn't sure about a relationship. We were friends who kept up with each other, but not frequently. We could talk once in a month and it would be bomb. I knew he liked me because of how our chats were going. He was actively trying to get to know me, calling me some beautiful pet names.", him: "I am a motion man, and one of the things I do best is move 😂. And I can be very detailed with it: good conversations, meaningful friendship, then the eventual." },
   { q: "When did you know this was more than friendship?", img: "5621",
-    her: "August 2024 🙈. We hadn't even met. I'd look forward to his texts and calls and rush home from work so I could jump on a call with him 😂", him: "When the friendship got so meaningful that the ship needed a new sailor 😉. Really, we brought out the best in each other, and I knew there was more to what we had." },
+    her: "🙈 I knew in August 2024. We were so into each other, but we hadn't met. I was always looking forward to his texts and calls, and wanted to get home early from work so I could jump on a call with him 😂", him: "When the friendship got so meaningful that the ship needed a new sailor 😉. Really, we brought out the best in each other, and I knew there was more to what we had." },
   { q: "Did he/she look like you expected when you first met?", img: "5767",
-    her: "No. He looked better. 🤭 We finally met in September 2024. I was so shy I couldn't look him in the face 😂", him: "She is a beautiful lady, and a calm one. And I like it when it is calm." },
+    her: "No 🤭, he looked better. I was so shy that I couldn't look him in the face. I was embarrassed 😂", him: "She is a beautiful lady, and a calm one. And I like it when it is calm." },
   { q: "The first date?", img: "5900",
-    her: "Two places in Yaba. We went to the first one, then walked to the second because it was close by 😂", him: "A cool, breezy evening, lots of suya and burgers, and conversation about work, interests, fears and the future." },
+    her: "It was when we went to two places in Yaba. We went to the first location and then walked to the second because it was close by 😂", him: "A cool, breezy evening, lots of suya and burgers, and conversation about work, interests, fears and the future." },
   { q: "Who is the bigger gist lover?", img: "5786",
-    her: "Me. Obviously. Femi didn't like small talk at first, but I've initiated him. He now enjoys gist with me 😂", him: "With the gist I've been fed over these two years, I could write 6 books and make 3 docuseries 😂. And on the initiation, I would say I am an undercover agent 😂" },
+    her: "I am the biggest gist lover; I love giving and receiving gist. Femi didn't like small talk initially, but I can say I have initiated him. He now enjoys small talk and gist with me 😂", him: "With the gist I've been fed over these two years, I could write 6 books and make 3 docuseries 😂. And on the initiation, I would say I am an undercover agent 😂" },
   { q: "One embarrassing moment?", img: "5913",
-    her: "I was giving him hot gist one hot afternoon and he started sneezing. I told him to stop and listen to me 😩😩😩", him: "Can I plead the fifth here? 😂🙏🏿" },
+    her: "Mmmm, that would be when I was giving him hot gist one hot afternoon. He started sneezing and I told him to stop and listen to me 😩😩😩 I was so embarrassed.", him: "Can I plead the fifth here? 😂🙏🏿" },
   { q: "What's one thing you've learned from him/her?", img: "5697",
-    her: "Communication. It has helped us thus far, and it has helped my personal life too.", him: "How to rigorously plan, and how to touch grass." },
+    her: "One thing I learned from Femi is communication. It has helped us thus far and has also helped in my personal life.", him: "How to rigorously plan, and how to touch grass." },
   { q: "How did you know he/she was the one?", img: "5742",
-    her: "In 2025. We shared the same values on marriage and family. I saw how he leads, how he resolves conflict, and how he centres everything on pleasing God. And how happy he makes me. I just knew 🙈", him: "She is amazing and completes me, really. The way she is sincere with me, open, selfless and encouraging, I just can't think otherwise. She's the one." },
+    her: "I knew in 2025. We both had plans of travelling abroad to study before we started dating. My japa plans failed twice, and his was still in process. So in 2025, we had a conversation about it and decided to try together later in the future, if God wills. I knew I was going to marry him when I saw that we shared similar values on marriage and family. I saw how he handles the relationship, how he leads, how he resolves conflicts, and how he centres the relationship on pleasing God. And also how happy he makes me. I just knew he was the one 🙈", him: "She is amazing and completes me, really. The way she is sincere with me, open, selfless and encouraging, I just can't think otherwise. She's the one." },
   { q: "What do you love most about him/her?", img: "5661",
-    her: "Femi has a perfect balance of a firm and calm personality. Femi loves God, I am not even joking. Through him, I have been drawn closer to God, and it makes me even more excited to build a home on Christ with him. Femi is also a romantic 🙈. I love how he addresses me, speaks to me, writes to me and makes me blush, and how he speaks my love languages. He is also very intelligent and hardworking, and that makes me confident and proud of him.", him: "Petra is such a beautiful being, inside and out. She's just a sweet person like that. I enjoy the way she handles her personal and work life with so much fire and passion; I, for one, envy it. She is also very organised and detailed. These are ingredients I need in my life, and that's why I can't wait for her to be my wife." },
+    her: "Femi has a perfect balance of a firm and calm personality. Femi loves God, I am not even joking. Through him, I have been drawn closer to God, and it makes me even more excited to build a home on Christ with him. Femi is also a romantic 🙈. I love how he addresses me, speaks to me, writes to me and makes me blush. I also love how he speaks my love languages. Femi is also very intelligent and hardworking; it makes me very confident and proud of him.", him: "Petra is such a beautiful being, inside and out. She's just a sweet person like that. I enjoy the way she handles her personal and work life with so much fire and passion; I, for one, envy it. She is also very organised and detailed. These are ingredients I need in my life, and that's why I can't wait for her to be my wife." },
   { q: "What did your family and friends say?", img: "5782",
     her: "My mom was glad I found someone who loves God and has drawn me closer to God. My sisters and friends accepted my decision and were very excited.", him: "They accepted her with open arms. And my parents are glad I am taking the big man step with a woman I love." },
   { q: "What kind of home do you hope to build?", img: "5943",
-    her: "A home built on Christ. A home that will do the will of God.", him: "To build my home with Petra, on the rock that never fails." },
+    her: "A home built on Christ, a home that will do the will of God.", him: "To build my home with Petra, on the rock that never fails." },
 ];
 /* ================================================= */
 
