@@ -148,6 +148,10 @@ footer .crest { width: 58px; height: 58px; color: var(--gold-hi); margin-bottom:
 footer .contact { font-family: var(--f-caps); font-size: 12px; letter-spacing: .2em; margin: 18px 0 0; }
 footer .contact a { color: var(--gold-hi); text-decoration: none; border-bottom: 1px solid rgba(220,192,126,.5); }
 .fam-card .when { font-family: var(--f-caps); font-size: 17px; letter-spacing: .18em; color: var(--emerald); margin: 6px 0 8px; }
+.fam-card { position: relative; padding-bottom: clamp(100px, 30vw, 130px) !important; }
+.fam-card::before, .fam-card::after { content: ""; position: absolute; width: clamp(96px, 30vw, 132px); aspect-ratio: 1; background: url("img/floral-corner.svg") no-repeat center / contain; pointer-events: none; opacity: .9; }
+.fam-card::before { top: 13px; left: 13px; }
+.fam-card::after { bottom: 13px; right: 13px; transform: rotate(180deg); }
 .fam-of { font-family: var(--f-body); font-style: italic; font-size: 17px; color: var(--ink-soft); margin: 0 0 2px; }
 .fam-and { font-family: var(--f-script); font-size: 30px; line-height: 1.2; color: var(--gold); margin: 0; }
 .request { font-style: italic; color: var(--ink-soft); margin: 20px auto 16px; max-width: 30ch; }
