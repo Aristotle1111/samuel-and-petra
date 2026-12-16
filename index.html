@@ -15,7 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap">
+<link rel="preload" as="image" href="img/5887.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap"></noscript>
 <style>
 /* Layout: a long single scroll, like turning the pages of a Regency keepsake —
    white paper sections alternate with deep emerald "velvet" bands, gold leaf rules between. */
@@ -473,7 +475,7 @@ footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34c
     <div class="seal" aria-hidden="true"><div class="half l"><span class="wax"></span><span class="ring"></span><span class="mono"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14 L94 24.5 V56 C94 79 80 94 60 105 C40 94 26 79 26 56 V24.5 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M60 32 V88" stroke="currentColor" stroke-width="1.8"/><text x="44" y="71" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="32" fill="currentColor">S</text><text x="77" y="71" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="32" fill="currentColor">P</text></svg></span></div><div class="half r"><span class="wax"></span><span class="ring"></span><span class="mono"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14 L94 24.5 V56 C94 79 80 94 60 105 C40 94 26 79 26 56 V24.5 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M60 32 V88" stroke="currentColor" stroke-width="1.8"/><text x="44" y="71" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="32" fill="currentColor">S</text><text x="77" y="71" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="32" fill="currentColor">P</text></svg></span></div></div>
   </div>
   <div class="cover-card">
-    <img src="img/5887.jpg" alt="Samuel and Petra in their traditional attire">
+    <img src="img/5887.jpg" alt="Samuel and Petra in their traditional attire" fetchpriority="high">
     <div class="cover-top">
       <svg class="crest" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6 L96 17 V52 C96 76 81 92 60 103 C39 92 24 76 24 52 V17 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M60 12.5 L90 21.8 V52 C90 72 77.5 85.5 60 95.5 C42.5 85.5 30 72 30 52 V21.8 Z" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/><path d="M60 26 V84" stroke="currentColor" stroke-width="1"/><path d="M60 20.5 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z M60 84 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z" fill="currentColor"/><path d="M34 112.5 H50 M70 112.5 H86" stroke="currentColor" stroke-width=".6"/><text x="44.5" y="65" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="27" fill="currentColor">S</text><text x="76" y="65" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="27" fill="currentColor">P</text><text x="60" y="115" text-anchor="middle" font-family="Cinzel, serif" font-size="6.6" letter-spacing="1.4" fill="currentColor">MMXXVII</text></svg>
       <span class="cv-label">A WEDDING INVITATION</span>
@@ -490,7 +492,7 @@ footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34c
 
 <!-- ===== 2. Hero ===== -->
 <header class="hero" id="top">
-  <img src="img/5814.jpg" alt="Samuel and Petra smiling together">
+  <img src="img/5814.jpg" alt="Samuel and Petra smiling together" fetchpriority="low">
   <div class="torchlight" aria-hidden="true"></div>
   <div class="torch" aria-hidden="true">
     <svg viewBox="0 0 120 130" role="presentation">
@@ -890,11 +892,16 @@ const WEDDING = new Date("2027-02-25T08:00:00+01:00");
 
 /* ---------- cover + music ---------- */
 const musicBtn = $("music");
-const intro = new Audio(TRACKS.intro), first = new Audio(TRACKS.first), second = new Audio(TRACKS.second);
+// preload is set before src: set after, the phone has already started downloading.
+const track = (src) => { const a = new Audio(); a.preload = "none"; a.src = src; return a; };
+const intro = track(TRACKS.intro), first = track(TRACKS.first), second = track(TRACKS.second);
 intro.loop = true; first.loop = true; second.loop = true;
-// Only the cover song downloads at first, so it isn't fighting the others for
-// the guest's connection. The next song follows once the cover song is ready.
-intro.preload = "auto"; first.preload = "none"; second.preload = "none";
+// No song downloads until the page and its first photos have loaded, so music
+// never slows the invitation on a weak network. Then the cover song comes first,
+// and the next song follows once the cover song is ready.
+intro.preload = "none"; first.preload = "none"; second.preload = "none";
+function warmIntro() { if (intro.preload !== "none" || introOn || started || !intro.paused) return; intro.preload = "auto"; intro.load(); }
+addEventListener("load", warmIntro, { once: true });
 // iPhone: play through the silent switch like a music app would.
 try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
 // If a browser can't play the smaller .m4a files, fall back to the .mp3 copies.
@@ -904,7 +911,7 @@ try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } ca
 let firstQueued = false;
 function queueFirst() { if (firstQueued || started) return; firstQueued = true; first.preload = "auto"; first.load(); }
 intro.addEventListener("canplaythrough", queueFirst, { once: true });
-setTimeout(queueFirst, 8000);
+addEventListener("load", () => setTimeout(queueFirst, 8000), { once: true });
 let ctx = null, g0 = null, g1 = null, g2 = null, started = false, paused = false, introOn = false;
 let target = "first";   // which song the guest should hear right now
 let fadeGen = 0;
@@ -1011,7 +1018,7 @@ function tryAutoplay() {
   // without a tap (mostly computers), the song starts by itself.
   intro.play().then(() => { introOn = true; }).catch(() => {});
 }
-tryAutoplay();
+addEventListener("load", tryAutoplay, { once: true });
 intro.addEventListener("canplay", tryAutoplay, { once: true });
 ["pointerdown", "touchend", "click", "keydown", "wheel"].forEach((ev) =>
   document.addEventListener(ev, (e) => {
