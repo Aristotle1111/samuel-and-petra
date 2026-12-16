@@ -155,6 +155,9 @@ footer .contact a { display: inline-block; padding: 12px 6px; margin: -12px 0; c
 .fam-of { font-family: var(--f-body); font-style: italic; font-size: 17px; color: var(--ink-soft); margin: 0 0 2px; }
 .fam-and { font-family: var(--f-script); font-size: 30px; line-height: 1.2; color: var(--gold); margin: 0; }
 .request { font-style: italic; color: var(--ink-soft); margin: 20px auto 16px; max-width: 30ch; }
+.fam-card .request { margin-bottom: 6px; max-width: 36ch; }
+.fam-card .request.of { margin: 6px auto 16px; }
+.ceremony { font-family: var(--f-body); font-weight: 700; font-size: clamp(21px, 6vw, 26px); line-height: 1.2; color: var(--emerald); margin: 0 auto; letter-spacing: .01em; }
 .couple { font-family: var(--f-script); font-size: clamp(38px, 10.5vw, 52px); line-height: 1.12; color: var(--emerald); margin: 0 0 16px; }
 .couple span { display: block; }
 .couple .amp { font-size: .9em; color: var(--gold); }
@@ -239,6 +242,18 @@ footer .contact a { display: inline-block; padding: 12px 6px; margin: -12px 0; c
 @keyframes ember { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) * .4), -36px) scale(.4); } }
 @keyframes spill { 0% { opacity: .78; } 30% { opacity: 1; } 55% { opacity: .86; } 75% { opacity: .97; } 100% { opacity: .8; } }
 @media (min-width: 760px) { .torch { width: 60px; right: 34px; top: 22px; } .torchlight { background: radial-gradient(circle at calc(100% - 64px) 54px, rgba(255,175,80,.3), rgba(255,145,45,.09) 90px, transparent 190px); } }
+/* Phones: photo sits at the top, full width, and the lettering starts below the chin so both faces show clean. */
+@media (max-width: 759px) {
+  .hero { min-height: 100svh; background: #0a1e15; }
+  .hero img { inset: auto; top: calc(-1 * var(--hero-lift, 7vw)); left: 0; height: auto; aspect-ratio: 1001 / 1500; }
+  .hero::after { background: linear-gradient(180deg, rgba(10,30,21,0) 0%, rgba(10,30,21,0) calc(150vw * .52 - var(--hero-lift, 7vw)), rgba(10,30,21,.75) calc(150vw * .70 - var(--hero-lift, 7vw)), #0a1e15 calc(150vw * .90 - var(--hero-lift, 7vw))); }
+  .hero-text { padding-top: calc(150vw * .50 - var(--hero-lift, 7vw)); padding-bottom: 26px; }
+  .hero .countdown { margin-bottom: 4px; }
+  .hero .eyebrow { margin-bottom: 10px; font-size: 11px; }
+  .hero .names { margin-bottom: 10px; }
+  .hero .place { margin: 6px 0 22px; }
+  .hero .go-rsvp { margin: 0 auto 20px; }
+}
 
 /* ---------- itanna ---------- */
 .word { font-family: var(--f-caps); font-weight: 500; color: var(--emerald); font-size: clamp(30px, 9.5vw, 58px); letter-spacing: .06em; line-height: 1.05; margin: 0 0 8px; word-break: break-word; }
@@ -533,11 +548,13 @@ footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34c
     <svg class="crest" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6 L96 17 V52 C96 76 81 92 60 103 C39 92 24 76 24 52 V17 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M60 12.5 L90 21.8 V52 C90 72 77.5 85.5 60 95.5 C42.5 85.5 30 72 30 52 V21.8 Z" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/><path d="M60 26 V84" stroke="currentColor" stroke-width="1"/><path d="M60 20.5 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z M60 84 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z" fill="currentColor"/><path d="M34 112.5 H50 M70 112.5 H86" stroke="currentColor" stroke-width=".6"/><text x="44.5" y="65" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="27" fill="currentColor">S</text><text x="76" y="65" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="27" fill="currentColor">P</text><text x="60" y="115" text-anchor="middle" font-family="Cinzel, serif" font-size="6.6" letter-spacing="1.4" fill="currentColor">MMXXVII</text></svg>
     <p class="eyebrow">With the blessing of God</p>
     <p class="fam-of">The family of</p>
-    <p class="fam">(Late) Pastor Anthony &amp;<br>Mrs Rachel Ehize</p>
+    <p class="fam">Pastor Anthony Ehize &amp;<br>Mrs Rachel Ehize</p>
     <p class="fam-and">and</p>
     <p class="fam-of">The family of</p>
-    <p class="fam">Mr Victor &amp;<br>Mrs Folashade Afariogun</p>
-    <p class="request">request the honour of your presence at the marriage of their children</p>
+    <p class="fam">Mr Victor Afariogun &amp;<br>Mrs Folashade Afariogun</p>
+    <p class="request">request the honour of your presence at</p>
+    <p class="ceremony">Traditional &amp; Engagement Ceremony</p>
+    <p class="request of">of their children</p>
     <p class="couple"><span>Petra Osaro</span><span class="amp">&amp;</span><span>Samuel Oluwafemi</span></p>
     <p class="when">Thursday · 25 · 02 · 2027</p>
     <p class="where">EGBEDA, LAGOS</p>
