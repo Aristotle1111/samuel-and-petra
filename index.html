@@ -146,7 +146,7 @@ footer .crest { width: 58px; height: 58px; color: var(--gold-hi); margin-bottom:
 .fam-card { max-width: 520px; margin: 0 auto; background: var(--paper); padding: 46px clamp(18px, 6vw, 40px) 42px; border: 1px solid var(--gold); outline: 1px solid var(--line); outline-offset: -9px; box-shadow: 0 14px 34px rgba(20,61,44,.1); }
 .fam { font-family: var(--f-caps); font-weight: 500; font-size: clamp(17px, 4.8vw, 25px); letter-spacing: .06em; line-height: 1.35; color: var(--emerald); margin: 0; }
 footer .contact { font-family: var(--f-caps); font-size: 12px; letter-spacing: .2em; margin: 18px 0 0; }
-footer .contact a { color: var(--gold-hi); text-decoration: none; border-bottom: 1px solid rgba(220,192,126,.5); }
+footer .contact a { display: inline-block; padding: 12px 6px; margin: -12px 0; color: var(--gold-hi); text-decoration: underline; text-decoration-color: rgba(220,192,126,.5); text-underline-offset: 4px; }
 .fam-card .when { font-family: var(--f-caps); font-size: 17px; letter-spacing: .18em; color: var(--emerald); margin: 6px 0 8px; }
 .fam-card { position: relative; padding-bottom: clamp(100px, 30vw, 130px) !important; }
 .fam-card::before, .fam-card::after { content: ""; position: absolute; width: clamp(96px, 30vw, 132px); aspect-ratio: 1; background: url("img/floral-corner.svg") no-repeat center / contain; pointer-events: none; opacity: .9; }
@@ -179,8 +179,10 @@ footer .contact a { color: var(--gold-hi); text-decoration: none; border-bottom:
 @keyframes tagglow { from { text-shadow: 0 0 6px rgba(255,190,90,.25); } to { text-shadow: 0 0 16px rgba(255,190,90,.6); } }
 .cover-bottom { margin-top: auto; padding: 0 24px 26px; text-align: center; }
 .cover-bottom p { margin: 0 0 16px; font-size: 19px; font-style: italic; }
-.go-rsvp { display: block; width: max-content; margin: -8px auto 26px; padding: 6px 4px; font-family: var(--f-caps); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-hi); text-decoration: none; border-bottom: 1px solid rgba(220,192,126,.6); }
-.go-rsvp:hover { color: var(--paper); border-color: var(--paper); }
+.go-rsvp { display: block; width: max-content; margin: -6px auto 28px; padding: 13px 24px; font-family: var(--f-caps); font-weight: 700; font-size: 13.5px; letter-spacing: .22em; text-transform: uppercase; color: #ffe7a8; text-decoration: none; background: rgba(10,30,21,.45); border: 1.5px solid var(--gold-hi); border-radius: 3px; text-shadow: 0 0 8px rgba(255,205,110,.55); animation: rsvpglow 2.4s ease-in-out infinite alternate; }
+.go-rsvp:hover { color: var(--emerald); background: var(--gold-hi); text-shadow: none; }
+@keyframes rsvpglow { from { box-shadow: 0 0 6px rgba(255,200,100,.35), inset 0 0 6px rgba(255,200,100,.15); } to { box-shadow: 0 0 18px 3px rgba(255,200,100,.7), inset 0 0 10px rgba(255,200,100,.3); } }
+@media (prefers-reduced-motion: reduce) { .go-rsvp { animation: none; box-shadow: 0 0 12px rgba(255,200,100,.55); } }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   font-family: var(--f-caps); font-weight: 600; font-size: 13px; letter-spacing: .26em; text-transform: uppercase;
