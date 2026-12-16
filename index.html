@@ -179,7 +179,7 @@ footer .contact a { color: var(--gold-hi); text-decoration: none; border-bottom:
 @keyframes tagglow { from { text-shadow: 0 0 6px rgba(255,190,90,.25); } to { text-shadow: 0 0 16px rgba(255,190,90,.6); } }
 .cover-bottom { margin-top: auto; padding: 0 24px 26px; text-align: center; }
 .cover-bottom p { margin: 0 0 16px; font-size: 19px; font-style: italic; }
-.go-rsvp { display: block; width: max-content; margin: 16px auto 0; padding: 6px 4px; font-family: var(--f-caps); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-hi); text-decoration: none; border-bottom: 1px solid rgba(220,192,126,.6); }
+.go-rsvp { display: block; width: max-content; margin: -8px auto 26px; padding: 6px 4px; font-family: var(--f-caps); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-hi); text-decoration: none; border-bottom: 1px solid rgba(220,192,126,.6); }
 .go-rsvp:hover { color: var(--paper); border-color: var(--paper); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
@@ -466,7 +466,6 @@ footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34c
     <div class="cover-bottom">
       <p>We look forward to celebrating with you.</p>
       <button class="btn" type="button" id="open-invite">Open your invitation <span aria-hidden="true">→</span></button>
-      <a class="go-rsvp" id="go-rsvp" href="#rsvp">Go straight to RSVP <span aria-hidden="true">→</span></a>
     </div>
   </div>
  </div>
@@ -520,6 +519,7 @@ footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34c
     <h1 class="names">Samuel<span class="amp">&amp;</span>Petra</h1>
     <p class="date">25 · 02 · 2027</p>
     <p class="place">EGBEDA, LAGOS</p>
+    <a class="go-rsvp" id="go-rsvp" href="#rsvp">Go straight to RSVP <span aria-hidden="true">→</span></a>
     <a class="enter" href="#story">ENTER OUR STORY
       <svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
   </div>
@@ -996,7 +996,7 @@ tryAutoplay();
 intro.addEventListener("canplay", tryAutoplay, { once: true });
 ["pointerdown", "touchend", "click", "keydown", "wheel"].forEach((ev) =>
   document.addEventListener(ev, (e) => {
-    if (started || (e.target.closest && e.target.closest("#open-invite, #go-rsvp"))) return;
+    if (started || (e.target.closest && e.target.closest("#open-invite"))) return;
     startIntro();
   }, { passive: true })
 );
@@ -1027,7 +1027,6 @@ function openInvite() {
   startMusic();
 }
 $("open-invite").addEventListener("click", openInvite);
-$("go-rsvp").addEventListener("click", (e) => { e.preventDefault(); openInvite(); $("rsvp").scrollIntoView({ block: "start" }); });
 // Breaking the seal is the guest's first touch, so phones allow Love Divine to start.
 function breakSeal() {
   if ($("cover").classList.contains("opening")) return;
