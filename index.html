@@ -179,6 +179,8 @@ footer .contact a { color: var(--gold-hi); text-decoration: none; border-bottom:
 @keyframes tagglow { from { text-shadow: 0 0 6px rgba(255,190,90,.25); } to { text-shadow: 0 0 16px rgba(255,190,90,.6); } }
 .cover-bottom { margin-top: auto; padding: 0 24px 26px; text-align: center; }
 .cover-bottom p { margin: 0 0 16px; font-size: 19px; font-style: italic; }
+.go-rsvp { display: block; width: max-content; margin: 16px auto 0; padding: 6px 4px; font-family: var(--f-caps); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-hi); text-decoration: none; border-bottom: 1px solid rgba(220,192,126,.6); }
+.go-rsvp:hover { color: var(--paper); border-color: var(--paper); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   font-family: var(--f-caps); font-weight: 600; font-size: 13px; letter-spacing: .26em; text-transform: uppercase;
@@ -464,6 +466,7 @@ footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34c
     <div class="cover-bottom">
       <p>We look forward to celebrating with you.</p>
       <button class="btn" type="button" id="open-invite">Open your invitation <span aria-hidden="true">→</span></button>
+      <a class="go-rsvp" id="go-rsvp" href="#rsvp">Go straight to RSVP <span aria-hidden="true">→</span></a>
     </div>
   </div>
  </div>
@@ -528,7 +531,7 @@ footer .verse { font-style: italic; color: rgba(251,249,243,.75); max-width: 34c
     <svg class="crest" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6 L96 17 V52 C96 76 81 92 60 103 C39 92 24 76 24 52 V17 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M60 12.5 L90 21.8 V52 C90 72 77.5 85.5 60 95.5 C42.5 85.5 30 72 30 52 V21.8 Z" fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/><path d="M60 26 V84" stroke="currentColor" stroke-width="1"/><path d="M60 20.5 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z M60 84 l2.6 2.6 -2.6 2.6 -2.6 -2.6 Z" fill="currentColor"/><path d="M34 112.5 H50 M70 112.5 H86" stroke="currentColor" stroke-width=".6"/><text x="44.5" y="65" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="27" fill="currentColor">S</text><text x="76" y="65" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="27" fill="currentColor">P</text><text x="60" y="115" text-anchor="middle" font-family="Cinzel, serif" font-size="6.6" letter-spacing="1.4" fill="currentColor">MMXXVII</text></svg>
     <p class="eyebrow">With the blessing of God</p>
     <p class="fam-of">The family of</p>
-    <p class="fam">Pastor Anthony &amp;<br>Mrs Rachel Ehize</p>
+    <p class="fam">(Late) Pastor Anthony &amp;<br>Mrs Rachel Ehize</p>
     <p class="fam-and">and</p>
     <p class="fam-of">The family of</p>
     <p class="fam">Mr Victor &amp;<br>Mrs Folashade Afariogun</p>
@@ -993,7 +996,7 @@ tryAutoplay();
 intro.addEventListener("canplay", tryAutoplay, { once: true });
 ["pointerdown", "touchend", "click", "keydown", "wheel"].forEach((ev) =>
   document.addEventListener(ev, (e) => {
-    if (started || (e.target.closest && e.target.closest("#open-invite"))) return;
+    if (started || (e.target.closest && e.target.closest("#open-invite, #go-rsvp"))) return;
     startIntro();
   }, { passive: true })
 );
@@ -1024,6 +1027,7 @@ function openInvite() {
   startMusic();
 }
 $("open-invite").addEventListener("click", openInvite);
+$("go-rsvp").addEventListener("click", (e) => { e.preventDefault(); openInvite(); $("rsvp").scrollIntoView({ block: "start" }); });
 // Breaking the seal is the guest's first touch, so phones allow Love Divine to start.
 function breakSeal() {
   if ($("cover").classList.contains("opening")) return;
